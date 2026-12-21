@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "Guia do Pokopia — Caderno de Campo",
+  "short_name": "Guia Pokopia",
+  "description": "Seu caderno de campo para descobrir Pokémon, habitats, itens, receitas e construções em Pokopia.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F1FB",
+  "theme_color": "#B38AD5",
+  "icons": [
+    {
+      "src": "guia-pokopia-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "guia-pokopia-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
