@@ -10,8 +10,6 @@ A abertura tem uma busca rápida exclusiva para Pokémon (nome, tipo ou especial
 
 O app mantém nomes de itens em português brasileiro usando primeiro o dicionário revisado e depois uma base local de reserva indexada pelo slug da API. A PokopiaAPI não oferece idioma PT-BR e fornece espanhol por padrão; os registros em espanhol são apenas fonte de consulta, nunca fallback de exibição. Descrições disponíveis são mostradas em português; a base inclui textos locais por item e uma descrição curta em português por categoria quando o texto específico ainda não foi revisado. A primeira abertura desta revisão renova apenas os caches antigos do catálogo; passaporte, amigos, coleções e demais dados pessoais ficam preservados. Itens sem receita de fabricação não exibem a seção de ingredientes/receita; locais de obtenção não são tratados como crafting. A Grama alta exigida no Gramado Verde é explicada como resultado de Folhagem (ensinada por Bulbasaur), sem abrir uma falsa ficha de crafting.
 
-A Grama alta do Gramado Verde é mostrada como requisito informativo, sem link para uma ficha de crafting: ela cresce quando Ditto usa Folhagem, habilidade ensinada por Bulbasaur.
-
 Os requisitos de habitat são obtidos de uma tabela local montada a partir do Habitat Dex do Game8, conferida em 21/12/2026 e associada por nome exato normalizado do habitat fornecido pela PokopiaAPI. A tabela inclui apenas relações de Pokémon únicas e bem correspondentes; onde os nomes/visitantes não permitem identificar a mesma entrada com segurança, os materiais continuam explicitamente não confirmados. Não se usa número #001/#073 do Game8 como ID numérico da API — os números são apenas metadados da fonte. A API não oferece endpoint próprio de receitas de habitat.
 
 ## Teste local

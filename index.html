@@ -190,9 +190,19 @@
     }
 
     /* Gradiente do cartão de Passaporte observado na captura 10.6 */
-    .passport-card-gradient {
-      background: linear-gradient(155deg, #3D5B6B 0%, #34605C 52%, #295B4D 100%);
-    }
+    .passport-card-gradient { background:linear-gradient(145deg,#A77ACB 0%,#825BA4 52%,#664681 100%); }
+    .passport-card-gradient[data-style="ditto"] { background:linear-gradient(145deg,#B38AD5 0%,#9469B4 55%,#6F4B8C 100%); }
+    .passport-card-gradient[data-style="rose"] { background:linear-gradient(145deg,#D994C4 0%,#B56E9D 55%,#804F80 100%); }
+    .passport-card-gradient[data-style="ocean"] { background:linear-gradient(145deg,#70AFC2 0%,#557FAD 55%,#515B91 100%); }
+    .passport-card-gradient[data-style="forest"] { background:linear-gradient(145deg,#82B39A 0%,#4F8A7D 55%,#355B70 100%); }
+    .passport-style-btn { display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid #E4D8EA; border-radius:13px; background:#F7F2FA; color:#5F5169; font-size:11px; font-weight:700; text-align:left; }
+    .dark .passport-style-btn { background:#211B29; border-color:#4A3B56; color:#E5D5F0; }
+    .passport-style-btn.is-selected { border-color:#A77ACB; box-shadow:0 0 0 2px rgba(167,122,203,.22); }
+    .passport-style-swatch { width:26px; height:26px; border-radius:8px; flex:none; }
+    .passport-style-ditto { background:linear-gradient(135deg,#B38AD5,#6F4B8C); }
+    .passport-style-rose { background:linear-gradient(135deg,#D994C4,#804F80); }
+    .passport-style-ocean { background:linear-gradient(135deg,#70AFC2,#515B91); }
+    .passport-style-forest { background:linear-gradient(135deg,#82B39A,#355B70); }
 
     /* Esconder barra de rolagem horizontal mantendo funcionalidade */
     .no-scrollbar::-webkit-scrollbar {
@@ -767,7 +777,7 @@
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs font-medium text-[#796A83] dark:text-[#A69D94]">
-              Cartão de partilha rápida da Cloud Island
+              Seu perfil no Guia do Pokopia
             </p>
           </div>
           <button
@@ -825,41 +835,7 @@
               </div>
             </div>
 
-            <!-- 3 Campos de Endereço e Códigos (conforme 10.6) -->
-            <div class="mt-4 space-y-2.5">
-              <div>
-                <span class="block text-[11px] font-medium text-white/75 mb-1">
-                  Endereço da Cloud Island
-                </span>
-                <div class="bg-white/12 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-xs">
-                  <span id="card-cloud-address" class="block text-sm font-bold tracking-wider font-mono text-white">
-                    1234 5678
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <span class="block text-[11px] font-medium text-white/75 mb-1">
-                  Código da Ilha
-                </span>
-                <div class="bg-white/12 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-xs">
-                  <span id="card-cloud-code" class="block text-sm font-bold tracking-wider font-mono text-white">
-                    12345678
-                  </span>
-                </div>
-              </div>
-
-              <div>
-                <span class="block text-[11px] font-medium text-white/75 mb-1">
-                  Código da Cidade
-                </span>
-                <div class="bg-white/12 border border-white/10 rounded-xl px-3.5 py-2.5 backdrop-blur-xs">
-                  <span id="card-town-code" class="block text-sm font-bold tracking-wider font-mono text-white">
-                    12345678
-                  </span>
-                </div>
-              </div>
-            </div>
+            <p id="card-tagline" class="mt-4 rounded-xl bg-white/12 border border-white/10 px-3.5 py-3 text-sm font-medium text-white/90 leading-relaxed">Meu cantinho no Guia do Pokopia</p>
 
             <p class="text-[10px] font-medium text-white/55 text-right mt-3.5">
               Guia do Pokopia · Caderno de Campo
@@ -867,7 +843,7 @@
           </div>
         </div>
 
-        <!-- Botão Laranja Principal: Compartilhar Passaporte -->
+        <!-- Compartilhar perfil do app -->
         <button
           type="button"
           onclick="sharePassport()"
@@ -947,49 +923,17 @@
             </div>
           </div>
 
-          <div class="space-y-3">
-            <div>
-              <label for="input-cloud-address" class="block text-[11px] font-semibold text-[#5F5169] dark:text-[#CFC6BC] mb-1">
-                Endereço da Cloud Island
-              </label>
-              <input
-                id="input-cloud-address"
-                type="text"
-                maxlength="20"
-                placeholder="Ex: 1234 5678"
-                oninput="updatePassportField('cloudAddress', this.value)"
-                class="w-full rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 text-xs font-mono font-semibold text-[#2A2421] dark:text-[#F4EEE7] focus:outline-none focus:border-accent transition"
-              />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label for="input-cloud-code" class="block text-[11px] font-semibold text-[#5F5169] dark:text-[#CFC6BC] mb-1">
-                  Código da Ilha
-                </label>
-                <input
-                  id="input-cloud-code"
-                  type="text"
-                  maxlength="20"
-                  placeholder="Ex: 12345678"
-                  oninput="updatePassportField('cloudLinkCode', this.value)"
-                  class="w-full rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 text-xs font-mono font-semibold text-[#2A2421] dark:text-[#F4EEE7] focus:outline-none focus:border-accent transition"
-                />
-              </div>
-
-              <div>
-                <label for="input-town-code" class="block text-[11px] font-semibold text-[#5F5169] dark:text-[#CFC6BC] mb-1">
-                  Código da Cidade
-                </label>
-                <input
-                  id="input-town-code"
-                  type="text"
-                  maxlength="20"
-                  placeholder="Ex: 12345678"
-                  oninput="updatePassportField('townLinkCode', this.value)"
-                  class="w-full rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 text-xs font-mono font-semibold text-[#2A2421] dark:text-[#F4EEE7] focus:outline-none focus:border-accent transition"
-                />
-              </div>
+          <div>
+            <label for="input-tagline" class="block text-[11px] font-semibold text-[#5F5169] dark:text-[#CFC6BC] mb-1">Frase do perfil</label>
+            <input id="input-tagline" type="text" maxlength="56" placeholder="Uma frase curtinha sobre você..." oninput="updatePassportField('tagline', this.value)" class="w-full rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 text-xs font-medium text-[#2A2421] dark:text-[#F4EEE7] focus:outline-none focus:border-accent transition" />
+          </div>
+          <div>
+            <span class="block text-[11px] font-semibold text-[#5F5169] dark:text-[#CFC6BC] mb-1.5">Estilo do cartão</span>
+            <div id="passport-style-selector" class="grid grid-cols-2 gap-2">
+              <button type="button" data-passport-style="ditto" onclick="updatePassportField('style','ditto')" class="passport-style-btn"><span class="passport-style-swatch passport-style-ditto"></span><span>Ditto lilás</span></button>
+              <button type="button" data-passport-style="rose" onclick="updatePassportField('style','rose')" class="passport-style-btn"><span class="passport-style-swatch passport-style-rose"></span><span>Rosa doce</span></button>
+              <button type="button" data-passport-style="ocean" onclick="updatePassportField('style','ocean')" class="passport-style-btn"><span class="passport-style-swatch passport-style-ocean"></span><span>Mar tranquilo</span></button>
+              <button type="button" data-passport-style="forest" onclick="updatePassportField('style','forest')" class="passport-style-btn"><span class="passport-style-swatch passport-style-forest"></span><span>Floresta</span></button>
             </div>
           </div>
         </div>
@@ -1575,7 +1519,7 @@
       aria-label="Navegação principal"
       class="fixed z-40 bg-white/95 dark:bg-[#211B29]/95 backdrop-blur-md border border-[#E6DAED] dark:border-dark-border px-2 py-2"
     >
-      <div class="grid grid-cols-5 items-center gap-1">
+      <div class="grid grid-cols-1 items-center gap-1">
 
         <!-- Aba 1: Início -->
         <button
@@ -2684,9 +2628,8 @@ const AVATARS = [
       handle: '@silver_gamer',
       rank: 'Great',
       avatar: 'gengar',
-      cloudAddress: '1234 5678',
-      cloudLinkCode: '12345678',
-      townLinkCode: '12345678',
+      tagline: 'Meu cantinho no Guia do Pokopia',
+      style: 'ditto',
     };
 
     let passportState = { ...DEFAULT_PASSPORT };
@@ -2742,11 +2685,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v19') {
+        if (catalogVersion !== 'ptbr-v21') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v19');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v21');
         }
       } catch (e) {}
       try {
@@ -2862,9 +2805,9 @@ const AVATARS = [
       document.getElementById('card-name').textContent = passportState.name.trim() || 'Treinador';
       document.getElementById('card-handle').textContent = formatHandle(passportState.handle);
       document.getElementById('card-befriended').textContent = `${getBefriendedCount()} / ${TOTAL_POKEDEX}`;
-      document.getElementById('card-cloud-address').textContent = passportState.cloudAddress.trim() || '—';
-      document.getElementById('card-cloud-code').textContent = passportState.cloudLinkCode.trim() || '—';
-      document.getElementById('card-town-code').textContent = passportState.townLinkCode.trim() || '—';
+      document.getElementById('card-tagline').textContent = passportState.tagline?.trim() || 'Meu cantinho no Guia do Pokopia';
+      const passportCard = document.querySelector('.passport-card-gradient');
+      if (passportCard) passportCard.dataset.style = ['ditto','rose','ocean','forest'].includes(passportState.style) ? passportState.style : 'ditto';
 
       const rankBadge = document.getElementById('card-rank-badge');
       const rank = RANK_STYLES[passportState.rank] ? passportState.rank : 'Great';
@@ -2876,9 +2819,7 @@ const AVATARS = [
 
       document.getElementById('input-name').value = passportState.name;
       document.getElementById('input-handle').value = passportState.handle;
-      document.getElementById('input-cloud-address').value = passportState.cloudAddress;
-      document.getElementById('input-cloud-code').value = passportState.cloudLinkCode;
-      document.getElementById('input-town-code').value = passportState.townLinkCode;
+      document.getElementById('input-tagline').value = passportState.tagline || '';
 
       const rankButtons = document.querySelectorAll('.rank-btn');
       rankButtons.forEach((btn) => {
@@ -2890,6 +2831,7 @@ const AVATARS = [
         }
       });
 
+      document.querySelectorAll('.passport-style-btn').forEach((btn) => btn.classList.toggle('is-selected', btn.dataset.passportStyle === (passportState.style || 'ditto')));
       renderAvatarSelector();
     }
 
@@ -2928,12 +2870,8 @@ const AVATARS = [
         document.getElementById('card-name').textContent = value.trim() || 'Treinador';
       } else if (field === 'handle') {
         document.getElementById('card-handle').textContent = formatHandle(value);
-      } else if (field === 'cloudAddress') {
-        document.getElementById('card-cloud-address').textContent = value.trim() || '—';
-      } else if (field === 'cloudLinkCode') {
-        document.getElementById('card-cloud-code').textContent = value.trim() || '—';
-      } else if (field === 'townLinkCode') {
-        document.getElementById('card-town-code').textContent = value.trim() || '—';
+      } else if (field === 'tagline') {
+        document.getElementById('card-tagline').textContent = value.trim() || 'Meu cantinho no Guia do Pokopia';
       } else {
         renderPassport();
       }
@@ -2962,17 +2900,12 @@ const AVATARS = [
       const handle = formatHandle(passportState.handle);
       const rank = passportState.rank || 'Great';
       const befriended = `${getBefriendedCount()} / ${TOTAL_POKEDEX}`;
-      const cloudAddress = passportState.cloudAddress.trim() || '—';
-      const cloudCode = passportState.cloudLinkCode.trim() || '—';
-      const townCode = passportState.townLinkCode.trim() || '—';
-
+      const tagline = passportState.tagline?.trim() || 'Meu cantinho no Guia do Pokopia';
       const formattedText = [
-        `🪪 Passaporte Pokodex — Pokopia`,
+        `🪪 Meu perfil no Guia do Pokopia`,
         `👤 ${name} (${handle}) · Nível ${rank}`,
+        `✨ ${tagline}`,
         `🤝 Amigos Pokémon: ${befriended}`,
-        `☁️ Endereço da Cloud Island: ${cloudAddress}`,
-        `🏝️ Código da Ilha: ${cloudCode}`,
-        `🏘️ Código da Cidade: ${townCode}`,
       ].join('\n');
 
       let copied = false;
