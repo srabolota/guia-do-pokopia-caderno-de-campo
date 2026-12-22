@@ -4705,8 +4705,8 @@ const AVATARS = [
 
     function getHabitatDisplayName(hab) {
       if (!hab?.officialId) return translateHabitat(hab?.name || '');
-      const raw = String(hab.name || hab.habitatDexName || '');
-      return hab.nameStatus && hab.nameStatus.startsWith('pending') ? raw : translateHabitat(raw);
+      // Etapa 3 tratará as traduções; enquanto isso exibir fielmente o nome fonte.
+      return String(hab.name || hab.habitatDexName || '');
     }
 
     function getHabitatRequirementsForDisplay(hab) {
@@ -4715,9 +4715,7 @@ const AVATARS = [
         return (row.requirements || []).map((r) => {
           const rawName = String(r.name);
           const slug = r.slug || ({'tall grass':'tall-grass','yellow tall grass':'yellow-tall-grass','red tall grass':'red-tall-grass','pink tall grass':'pink-tall-grass','dry tall grass':'dry-tall-grass','seabed tall grass':'seabed-tall-grass'})[normalizeDictKey(rawName)] || '';
-          const translated = translateItemName(rawName, slug);
-          const name = translated && translated !== 'Item sem tradução cadastrada' ? translated : rawName;
-          return { name, quantity: r.quantity, slug };
+          return { name: rawName, quantity: r.quantity, slug };
         });
       }
       return Array.isArray(hab?.requirements) ? hab.requirements : [];
