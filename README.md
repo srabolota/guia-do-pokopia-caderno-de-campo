@@ -4,7 +4,7 @@ Versão em desenvolvimento de um guia comunitário não oficial, em português b
 
 ## Direção visual e navegação
 
-A abertura tem uma busca rápida exclusiva para Pokémon (nome, tipo ou especialidade), com atalhos separados para a Pokédex completa e o catálogo de habitats. Os cartões de Itens e Construções ficam na área de progresso porque servem para consultar as listas e acompanhar, respectivamente, o que foi coletado e construído. A barra flutuante mostra Caderno, Pokémon, Habitats e Guias; o Passaporte abre pelo botão de perfil no topo. A paleta lilás é inspirada no Ditto. A seta fica ao lado da barra, e os dois controles flutuam sobre o guia sem alterar o fluxo ou a largura da página.
+A abertura tem uma busca rápida exclusiva para Pokémon (nome, tipo ou especialidade), com atalhos separados para a Pokédex completa e o catálogo de habitats. Os cartões de Itens e Construções ficam na área de progresso porque servem para consultar as listas e acompanhar, respectivamente, o que foi coletado e construído. A barra lateral flutuante mostra Caderno, Pokémon, Habitats, Guias e Professor Tangrowth, com abertura/recolhimento animados; o botão Voltar retorna à seção anterior, enquanto a barra oferece a navegação direta. Professor Tangrowth tem uma seção própria; o balão flutuante e a função de minimizar foram removidos; o Passaporte abre pelo botão de perfil no topo. A paleta lilás é inspirada no Ditto. A seta fica ao lado da barra, e os dois controles flutuam sobre o guia sem alterar o fluxo ou a largura da página.
 
 ## Atualização desta cópia
 
