@@ -2681,11 +2681,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v24') {
+        if (catalogVersion !== 'ptbr-v25') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v24');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v25');
         }
       } catch (e) {}
       try {
@@ -3307,8 +3307,8 @@ const AVATARS = [
 
       try {
         const candidateBases = [
-          `${POKOPIAPI_BASE}/api/v1/pokemon/`,
           `${POKOPIAPI_BASE}/api/v1/pokemon`,
+          `${POKOPIAPI_BASE}/api/v1/pokemon/`,
           `${POKOPIAPI_BASE}/pokemon`,
         ];
 
@@ -8398,7 +8398,7 @@ const AVATARS = [
       if (banner) banner.classList.remove('hidden');
       if (icon) icon.classList.add('animate-spin');
       try {
-        const bases = [`${POKOPIAPI_BASE}/api/v1/items/`, `${POKOPIAPI_BASE}/api/items`, `${POKOPIAPI_BASE}/items`];
+        const bases = [`${POKOPIAPI_BASE}/api/v1/items`, `${POKOPIAPI_BASE}/api/v1/items/`, `${POKOPIAPI_BASE}/api/items`, `${POKOPIAPI_BASE}/items`];
         let endpoint = null, firstJson = null;
         for (const base of bases) { try { firstJson = await fetchJsonWithTimeout(`${base}?page=1&limit=100`); endpoint = base; break; } catch (e) {} }
         if (!firstJson || !endpoint) throw new Error('Endpoint /items indisponível');
