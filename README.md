@@ -20,7 +20,7 @@ Abra `index.html` no navegador. Para instalar como PWA e validar o cache, hosped
 
 Os dados estruturados são sincronizados da PokopiaAPI (https://pokopiapi.com/). O projeto da API declara licença BSD-3-Clause; essa licença não altera direitos de terceiros sobre marcas, nomes ou imagens de Pokémon. As imagens e marcas de Pokémon pertencem a seus respectivos titulares.
 
-A arte original do ícone desta versão foi criada para o Caderno de Campo. As artes do Professor e avatares foram criadas por Giovanna com auxílio de IA, conforme informado pela autora; serão reaproveitadas preservando a autoria relatada. O restante do app preserva as criações e funcionalidades próprias do projeto.
+O ícone e a identidade visual do app usam a imagem de Ditto com a Pokédex fornecida pela autora. As artes do Professor e avatares foram criadas por Giovanna com auxílio de IA, conforme informado pela autora; serão reaproveitadas preservando a autoria relatada. O restante do app preserva as criações e funcionalidades próprias do projeto.
 
 Este é um projeto de fã, não oficial e não afiliado, patrocinado ou endossado por Nintendo, The Pokémon Company, Game Freak ou Koei Tecmo.
 
