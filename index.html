@@ -160,9 +160,11 @@
     .dark .field-note-card { background:linear-gradient(135deg,#302637,#2A2330) !important; border-color:#51415D !important; }
     .dark .field-index-chip { background:#40334B !important; border-color:#5B4967 !important; color:#DEC9EF !important; }
     .dark .pokedex-card { background-image:linear-gradient(90deg,rgba(215,163,218,.15) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(197,164,221,.07) 25px 26px) !important; }
+    :root { --nav-rail-width:66px; --nav-rail-right:max(0px, calc((100vw - 448px)/2 - 66px)); --nav-toggle-right:max(0px, calc((100vw - 448px)/2)); }
     nav[aria-label="Navegação principal"] {
-      inset:50% max(0px, calc((100vw - 448px)/2 - 68px)) auto auto !important; left:auto !important; bottom:auto !important; transform:translateY(-50%) !important;
-      width:68px !important; max-width:68px !important; height:auto; max-height:calc(100dvh - 24px); overflow-y:auto;
+      position:fixed !important; top:50% !important; right:var(--nav-rail-right) !important; left:auto !important; bottom:auto !important;
+      transform:translateY(-50%) !important; z-index:100 !important; isolation:isolate; overflow:visible !important;
+      width:var(--nav-rail-width) !important; max-width:var(--nav-rail-width) !important; height:auto; max-height:calc(100dvh - 24px);
       background:rgba(246,239,251,.97) !important; border:1px solid #DDCDE9 !important; border-radius:20px 0 0 20px !important;
       box-shadow:0 8px 25px rgba(75,51,91,.16) !important; padding:8px 4px !important;
     }
@@ -174,21 +176,13 @@
     .tab-btn.text-accent .tab-pill { background-color:rgba(179,138,213,.22) !important; }
     .relative.mx-auto.min-h-dvh.max-w-md { width:min(100%, 28rem) !important; max-width:28rem !important; margin-inline:auto !important; }
     main.flex-1 { padding-top:.75rem !important; padding-bottom:1.25rem !important; }
-    @media (max-width:584px) {
-      nav[aria-label="Navegação principal"] { right:0 !important; }
-      .relative.mx-auto.min-h-dvh.max-w-md { width:calc(100vw - 68px) !important; max-width:448px !important; margin-left:0 !important; margin-right:auto !important; }
-    }
-    @media (max-width:370px) { nav[aria-label="Navegação principal"] { width:62px !important; max-width:62px !important; } .relative.mx-auto.min-h-dvh.max-w-md { width:calc(100% - 64px) !important; max-width:calc(28rem - 64px) !important; } }
-
-
-    body { background:#F7F1FB !important; }
-    body.dark { background:#211B29 !important; }
-    body.bg-\[\#E8EFE8\] { background:#F7F1FB !important; }
-    .dark body.bg-\[\#E8EFE8\] { background:#211B29 !important; }
-    .dark .hero-field-guide { background:repeating-linear-gradient(180deg,transparent 0 28px,rgba(196,164,221,.08) 28px 29px),linear-gradient(135deg,#30263A,#392D45 65%,#403148) !important; border-color:#594666 !important; color:#F5EDF9 !important; }
-    .dark .field-note-card { background:linear-gradient(135deg,#302637,#2A2330) !important; border-color:#51415D !important; }
-    .dark #habitats-grid > button { border-color:#594765 !important; }
-    .dark .pokedex-card { background-image:linear-gradient(90deg,rgba(215,163,218,.15) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(197,164,221,.07) 25px 26px) !important; }
+    .nav-collapse-toggle { position:fixed !important; top:50% !important; right:calc(var(--nav-rail-right) + var(--nav-rail-width)) !important; left:auto !important; bottom:auto !important; transform:translateY(-50%) !important; z-index:101 !important; width:28px; height:44px; border:1px solid #DDCDE9; border-right:0; border-radius:14px 0 0 14px; background:#F6EFFB; color:#76558E; display:flex; align-items:center; justify-content:center; box-shadow:-4px 2px 10px rgba(75,51,91,.12); transition:right .22s ease,border-radius .22s ease; }
+    .dark .nav-collapse-toggle { background:#2B2234; color:#D8BCEB; border-color:#584765; }
+    .nav-collapse-toggle i { width:16px; height:16px; }
+    html.nav-collapsed nav[aria-label="Navegação principal"] { transform:translate(110%,-50%) !important; }
+    html.nav-collapsed .nav-collapse-toggle { right:var(--nav-toggle-right) !important; border-right:1px solid #DDCDE9; border-radius:14px; }
+    @media (max-width:370px) { :root { --nav-rail-width:62px; --nav-rail-right:0px; --nav-toggle-right:0px; } }
+    @media (prefers-reduced-motion: reduce) { nav[aria-label="Navegação principal"], .nav-collapse-toggle { transition:none !important; } }
 
     @media (prefers-reduced-motion: no-preference) {
       .hero-field-guide { animation: field-guide-arrive .45s ease-out both; }
@@ -1302,7 +1296,7 @@
           <div class="bg-white dark:bg-dark-card rounded-2xl p-4 border border-[#E6DAED] dark:border-dark-border shadow-xs space-y-2.5">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#2A2421] dark:text-[#F4EEE7] uppercase tracking-wider">
               <i data-lucide="hammer" class="w-3.5 h-3.5 text-accent"></i>
-              <span>Requisitos para Montar</span>
+              <span>Requisitos do habitat</span>
             </div>
             <div id="modal-habitat-requirements" class="space-y-1.5">
               <!-- Requisitos renderizados via JS -->
@@ -1614,10 +1608,10 @@
       </div>
     </div>
 
-    <!-- Barra Inferior Fixa com 5 Abas -->
+    <!-- Navegação lateral com quatro seções e controle de recolher -->
     <nav
       aria-label="Navegação principal"
-      class="fixed bottom-0 left-0 right-0 z-40 mx-auto max-w-md bg-white/95 dark:bg-[#1B1715]/95 backdrop-blur-md border-t border-[#E6DAED] dark:border-dark-border px-2 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
+      class="fixed z-40 bg-white/95 dark:bg-[#211B29]/95 backdrop-blur-md border border-[#E6DAED] dark:border-dark-border px-2 py-2"
     >
       <div class="grid grid-cols-5 items-center gap-1">
 
@@ -1673,21 +1667,10 @@
           <span class="text-[10px] font-medium leading-none">Guias</span>
         </button>
 
-        <!-- Aba 5: Passaporte -->
-        <button
-          type="button"
-          data-tab="passaporte"
-          onclick="switchTab('passaporte')"
-          class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition"
-        >
-          <span class="tab-pill px-3 py-1 rounded-full flex items-center justify-center transition">
-            <i data-lucide="contact" class="w-5 h-5"></i>
-          </span>
-          <span class="text-[10px] font-medium leading-none">Passaporte</span>
-        </button>
 
       </div>
     </nav>
+    <button type="button" class="nav-collapse-toggle" onclick="toggleSideNavigation()" aria-label="Recolher menu lateral" aria-expanded="true" title="Recolher menu"><i data-lucide="chevron-left"></i></button>
 
   </div>
 
@@ -2797,11 +2780,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v10') {
+        if (catalogVersion !== 'ptbr-v15') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v10');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v15');
         }
       } catch (e) {}
       try {
@@ -5029,12 +5012,15 @@ const AVATARS = [
       const habitatRequirements = getHabitatRequirementsForDisplay(hab);
       const verifiedMaterials = !hab.requirements.length && habitatRequirements.length > 0;
       reqEl.innerHTML = habitatRequirements.length
-        ? habitatRequirements.map((r) => `
+        ? habitatRequirements.map((r) => r.slug === 'tall-grass' ? `
+            <div class="w-full text-left flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] border border-[#E0D2EB] dark:border-dark-border text-xs">
+              <span><span class="font-semibold text-[#2F3C34] dark:text-[#F1F1E9]">${escapeHtml(r.name)}</span><span class="block mt-1 text-[11px] leading-relaxed text-[#796A83] dark:text-[#CFC6BC]">Cresce quando Ditto usa Folhagem, habilidade que Bulbasaur ensina. Não é crafting.</span></span>
+              ${r.quantity ? `<span class="px-2 py-0.5 rounded-md bg-accent/12 text-accent text-[11px] font-bold shrink-0">×${escapeHtml(r.quantity)}</span>` : ''}
+            </div>` : `
             <button type="button" onclick="openItemDetailsForName(this.dataset.itemName)" data-item-name="${escapeHtml(r.name)}" aria-label="Abrir item ${escapeHtml(r.name)}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] border border-[#E0D2EB] dark:border-dark-border text-xs hover:border-accent/60 hover:bg-accent/5 transition">
               <span class="font-semibold text-[#2F3C34] dark:text-[#F1F1E9]">${escapeHtml(r.name)}</span>
               <span class="flex items-center gap-2 shrink-0">${r.quantity ? `<span class="px-2 py-0.5 rounded-md bg-accent/12 text-accent text-[11px] font-bold">×${escapeHtml(r.quantity)}</span>` : ''}<i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-accent"></i></span>
-            </button>
-          `).join('') + (verifiedMaterials ? `<p class="text-[10px] text-[#806E91] dark:text-[#AAB8AA] pt-1">Requisitos confirmados · <a href="https://pokopia.gamertw.com/es/habitat/surprise-in-store" target="_blank" rel="noopener noreferrer" class="underline decoration-accent/50">fonte consultada</a></p>` : '')
+            </button>`).join('') + (verifiedMaterials ? `<p class="text-[10px] text-[#806E91] dark:text-[#AAB8AA] pt-1">Requisitos confirmados · <a href="https://pokopia.gamertw.com/es/habitat/surprise-in-store" target="_blank" rel="noopener noreferrer" class="underline decoration-accent/50">fonte consultada</a></p>` : '')
         : `<p class="text-xs text-[#8A7A96] dark:text-[#968D84]">Materiais ainda não confirmados para este habitat.</p>`;
 
       const weatherEl = document.getElementById('modal-habitat-weather');
@@ -9084,6 +9070,34 @@ const AVATARS = [
       const craftMatch = itemsCatalog.find((item) => normalizeDictKey(item.name) === needle);
       openCraftingCatalogForName(craftMatch ? craftMatch.name : title);
     }
+
+    function toggleSideNavigation(force) {
+      const root = document.documentElement;
+      const collapsed = typeof force === 'boolean' ? force : !root.classList.contains('nav-collapsed');
+      root.classList.toggle('nav-collapsed', collapsed);
+      try { localStorage.setItem('guia-pokopia-nav-collapsed', collapsed ? '1' : '0'); } catch (e) {}
+      const button = document.querySelector('.nav-collapse-toggle');
+      if (button) {
+        button.setAttribute('aria-expanded', String(!collapsed));
+        button.setAttribute('aria-label', collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral');
+        button.setAttribute('title', collapsed ? 'Expandir menu' : 'Recolher menu');
+        button.innerHTML = `<i data-lucide="${collapsed ? 'chevron-right' : 'chevron-left'}"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+    try {
+      if (localStorage.getItem('guia-pokopia-nav-collapsed') === '1') {
+        document.documentElement.classList.add('nav-collapsed');
+        const navButton = document.querySelector('.nav-collapse-toggle');
+        if (navButton) {
+          navButton.setAttribute('aria-expanded', 'false');
+          navButton.setAttribute('aria-label', 'Expandir menu lateral');
+          navButton.setAttribute('title', 'Expandir menu');
+          const navIcon = navButton.querySelector('i');
+          if (navIcon) navIcon.setAttribute('data-lucide', 'chevron-right');
+        }
+      }
+    } catch (e) {}
 
     function switchTab(tabName) {
       const screens = document.querySelectorAll('[data-screen]');
