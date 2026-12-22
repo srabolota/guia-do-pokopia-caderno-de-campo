@@ -8,8 +8,9 @@
       "displayName": "Tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         }
       ]
     },
@@ -19,8 +20,9 @@
       "displayName": "Tree-shaded tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         },
         {
           "name": "Large Tree (any)",
@@ -34,8 +36,9 @@
       "displayName": "Boulder-shaded tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         },
         {
           "name": "Large boulder",
@@ -49,8 +52,9 @@
       "displayName": "Hydrated tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         },
         {
           "name": "Water",
@@ -64,8 +68,9 @@
       "displayName": "Seaside tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         },
         {
           "name": "Ocean Water",
@@ -79,8 +84,9 @@
       "displayName": "Elevated tall grass",
       "requirements": [
         {
-          "name": "Tall Grass",
-          "quantity": 4
+          "name": "Grama alta",
+          "quantity": 4,
+          "slug": "tall-grass"
         },
         {
           "name": "High-up location",
@@ -456,8 +462,9 @@
           "quantity": 1
         },
         {
-          "name": "Dry tall grass",
-          "quantity": 4
+          "name": "Grama alta seca",
+          "quantity": 4,
+          "slug": "dry-tall-grass"
         }
       ]
     },
@@ -665,8 +672,9 @@
       "displayName": "Yellow tall grass",
       "requirements": [
         {
-          "name": "Yellow Tall Grass",
-          "quantity": 4
+          "name": "Grama alta amarela",
+          "quantity": 4,
+          "slug": "yellow-tall-grass"
         }
       ]
     },
@@ -676,8 +684,9 @@
       "displayName": "Tree-shaded yellow tall grass",
       "requirements": [
         {
-          "name": "Yellow Tall Grass",
-          "quantity": 4
+          "name": "Grama alta amarela",
+          "quantity": 4,
+          "slug": "yellow-tall-grass"
         },
         {
           "name": "Large Tree (any)",
@@ -691,8 +700,9 @@
       "displayName": "Elevated yellow tall grass",
       "requirements": [
         {
-          "name": "Yellow Tall Grass",
-          "quantity": 4
+          "name": "Grama alta amarela",
+          "quantity": 4,
+          "slug": "yellow-tall-grass"
         }
       ]
     },
@@ -702,8 +712,9 @@
       "displayName": "Hydrated yellow tall grass",
       "requirements": [
         {
-          "name": "Yellow Tall Grass",
-          "quantity": 4
+          "name": "Grama alta amarela",
+          "quantity": 4,
+          "slug": "yellow-tall-grass"
         },
         {
           "name": "Water",
@@ -717,8 +728,9 @@
       "displayName": "Overgrowth vending machine",
       "requirements": [
         {
-          "name": "Yellow Tall Grass",
-          "quantity": 4
+          "name": "Grama alta amarela",
+          "quantity": 4,
+          "slug": "yellow-tall-grass"
         },
         {
           "name": "Vending Machine",
@@ -1395,8 +1407,9 @@
       "displayName": "Tree-shaded red tall grass",
       "requirements": [
         {
-          "name": "Red Tall Grass",
-          "quantity": 4
+          "name": "Grama alta vermelha",
+          "quantity": 4,
+          "slug": "red-tall-grass"
         },
         {
           "name": "Large Tree (any)",
@@ -1410,8 +1423,9 @@
       "displayName": "Pointy tree-shaded rocky tall grass",
       "requirements": [
         {
-          "name": "Red Tall Grass",
-          "quantity": 4
+          "name": "Grama alta vermelha",
+          "quantity": 4,
+          "slug": "red-tall-grass"
         },
         {
           "name": "Pointy tree",
@@ -1429,8 +1443,9 @@
       "displayName": "Hydrated red tall grass",
       "requirements": [
         {
-          "name": "Red Tall Grass",
-          "quantity": 4
+          "name": "Grama alta vermelha",
+          "quantity": 4,
+          "slug": "red-tall-grass"
         },
         {
           "name": "Water",
@@ -1444,8 +1459,9 @@
       "displayName": "Elevated red tall grass",
       "requirements": [
         {
-          "name": "Red Tall Grass",
-          "quantity": 4
+          "name": "Grama alta vermelha",
+          "quantity": 4,
+          "slug": "red-tall-grass"
         }
       ]
     },
@@ -1455,8 +1471,9 @@
       "displayName": "Grassy training field",
       "requirements": [
         {
-          "name": "Red Tall Grass",
-          "quantity": 4
+          "name": "Grama alta vermelha",
+          "quantity": 4,
+          "slug": "red-tall-grass"
         },
         {
           "name": "Sandbags",
@@ -1966,8 +1983,9 @@
       "displayName": "Pink tall grass",
       "requirements": [
         {
-          "name": "Pink Tall Grass",
-          "quantity": 4
+          "name": "Grama alta rosa",
+          "quantity": 4,
+          "slug": "pink-tall-grass"
         }
       ]
     },
@@ -1977,8 +1995,9 @@
       "displayName": "Hydrated pink tall grass",
       "requirements": [
         {
-          "name": "Pink Tall Grass",
-          "quantity": 4
+          "name": "Grama alta rosa",
+          "quantity": 4,
+          "slug": "pink-tall-grass"
         },
         {
           "name": "Water",
@@ -1992,8 +2011,9 @@
       "displayName": "Elevated pink tall grass",
       "requirements": [
         {
-          "name": "Pink Tall Grass",
-          "quantity": 4
+          "name": "Grama alta rosa",
+          "quantity": 4,
+          "slug": "pink-tall-grass"
         },
         {
           "name": "High-up location",
@@ -3173,8 +3193,9 @@
       "displayName": "Basin tall grass",
       "requirements": [
         {
-          "name": "Seabed Tall Grass",
-          "quantity": 4
+          "name": "Grama alta do fundo do mar",
+          "quantity": 4,
+          "slug": "seabed-tall-grass"
         }
       ]
     },
@@ -3184,8 +3205,9 @@
       "displayName": "Basin tall grass and coral",
       "requirements": [
         {
-          "name": "Seabed Tall Grass",
-          "quantity": 4
+          "name": "Grama alta do fundo do mar",
+          "quantity": 4,
+          "slug": "seabed-tall-grass"
         },
         {
           "name": "Small Coral",
@@ -3282,8 +3304,9 @@
       "displayName": "Sandy basin tall grass",
       "requirements": [
         {
-          "name": "Seabed Tall Grass",
-          "quantity": 4
+          "name": "Grama alta do fundo do mar",
+          "quantity": 4,
+          "slug": "seabed-tall-grass"
         },
         {
           "name": "Sandpile",
