@@ -1241,6 +1241,17 @@
             </div>
           </div>
 
+          <div class="bg-white dark:bg-dark-card rounded-2xl p-4 border border-[#E6DAED] dark:border-dark-border shadow-xs space-y-3">
+            <label class="flex items-center gap-3 text-sm font-bold text-[#2A2421] dark:text-[#F4EEE7] cursor-pointer">
+              <input id="modal-habitat-built" type="checkbox" onchange="setActiveHabitatBuilt(this.checked)" class="w-5 h-5 accent-[#A77ACB] rounded cursor-pointer shrink-0" />
+              <span>Habitat construído</span>
+            </label>
+            <div class="space-y-1.5">
+              <label for="modal-habitat-notes" class="block text-xs font-bold text-[#796A83] dark:text-[#CFC6BC]">Anotações deste habitat</label>
+              <textarea id="modal-habitat-notes" oninput="saveActiveHabitatNotes(this.value)" rows="4" placeholder="Registre observações, descobertas ou lembretes..." class="w-full resize-y rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border p-3 text-sm text-[#2A2421] dark:text-[#F4EEE7] placeholder:text-[#8A7A96] focus:outline-none focus:border-accent"></textarea>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
@@ -1589,6 +1600,8 @@
       GUIDES_PROGRESS: 'pokodex-guides-progress-v1',
       POKEDEX_CACHE: 'pokodex-pokedex-cache-v1',
       HABITATS_CACHE: 'pokodex-habitats-cache-v1',
+      HABITATS_BUILT: 'pokodex-habitats-built-v1',
+      HABITATS_NOTES: 'pokodex-habitats-notes-v1',
       ITEMS_CACHE: 'pokodex-items-cache-v1',
       ITEMS_COLLECTED: 'pokodex-items-collected-v1',
       BUILDINGS_CACHE: 'pokodex-buildings-cache-v1',
@@ -2665,6 +2678,8 @@ const AVATARS = [
       { label: 'Cidade & Decoração', keywords: ['banco', 'mesa', 'cadeira', 'quarto', 'sala', 'cozinha', 'loja', 'mercadinho', 'feirinha', 'maquina', 'fabrica', 'escritorio', 'deposito', 'armazem', 'palco', 'museu', 'biblioteca', 'parque', 'penteadeira', 'esconderijo', 'laboratorio', 'cinema', 'festa', 'padaria', 'cafe', 'atelie', 'jogos', 'pelucia', 'bueiro', 'lixao', 'lixo', 'coleta', 'terraco', 'resort', 'cantinho', 'estatua', 'painel', 'caminho', 'vagoneta', 'moinho', 'provador', 'enfermaria', 'dojo', 'academia'] },
     ];
     let activeModalHabitatId = null;
+    let habitatsBuiltState = {};
+    let habitatNotesState = {};
     let plannerSelectedIds = [null, null, null, null]; // até 4 slots (mínimo 2 para calcular)
     let activePlannerSlotIndex = null;
     let plannerSuggestionIndex = 0;
@@ -2694,6 +2709,17 @@ const AVATARS = [
           const parsed = JSON.parse(savedBefriended);
           if (Array.isArray(parsed)) befriendedIds = parsed.map(String);
         }
+      } catch (e) {}
+
+      try {
+        const savedHabitatBuilt = localStorage.getItem(STORAGE_KEYS.HABITATS_BUILT);
+        const parsed = savedHabitatBuilt ? JSON.parse(savedHabitatBuilt) : null;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) habitatsBuiltState = parsed;
+      } catch (e) {}
+      try {
+        const savedHabitatNotes = localStorage.getItem(STORAGE_KEYS.HABITATS_NOTES);
+        const parsed = savedHabitatNotes ? JSON.parse(savedHabitatNotes) : null;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) habitatNotesState = parsed;
       } catch (e) {}
 
       try {
@@ -2939,6 +2965,8 @@ const AVATARS = [
         passport: passportState,
         befriended: befriendedIds,
         guidesProgress: guidesProgress,
+        habitatsBuilt: habitatsBuiltState,
+        habitatNotes: habitatNotesState,
         itemsCollected: itemsCollectedIds,
         buildingsBuilt: buildingsBuiltIds,
       };
@@ -2989,6 +3017,15 @@ const AVATARS = [
           if (data.guidesProgress && typeof data.guidesProgress === 'object') {
             guidesProgress = data.guidesProgress;
             saveGuidesProgress();
+          }
+
+          if (data.habitatsBuilt && typeof data.habitatsBuilt === 'object' && !Array.isArray(data.habitatsBuilt)) {
+            habitatsBuiltState = data.habitatsBuilt;
+            saveHabitatsBuiltState();
+          }
+          if (data.habitatNotes && typeof data.habitatNotes === 'object' && !Array.isArray(data.habitatNotes)) {
+            habitatNotesState = data.habitatNotes;
+            saveHabitatNotesState();
           }
 
           if (Array.isArray(data.itemsCollected)) { itemsCollectedIds = data.itemsCollected.map(String); saveItemsCollectedIds(); }
@@ -4878,8 +4915,44 @@ const AVATARS = [
       return Array.isArray(hab?.requirements) ? hab.requirements : [];
     }
 
+    function getHabitatRecordKey(hab) {
+      const slug = normalizeDictKey(hab?.slug || '');
+      if (slug) return `habitat:${slug}`;
+      const number = hab?.number !== null && hab?.number !== undefined ? String(hab.number).trim() : '';
+      const name = normalizeDictKey(translateHabitat(hab?.name || ''));
+      return `habitat:${number || 'sem-numero'}:${name || normalizeDictKey(hab?.id || '')}`;
+    }
+
+    function saveHabitatsBuiltState() {
+      try { localStorage.setItem(STORAGE_KEYS.HABITATS_BUILT, JSON.stringify(habitatsBuiltState)); } catch (e) {}
+    }
+    function saveHabitatNotesState() {
+      try { localStorage.setItem(STORAGE_KEYS.HABITATS_NOTES, JSON.stringify(habitatNotesState)); } catch (e) {}
+    }
+    function setActiveHabitatBuilt(isBuilt) {
+      const hab = habitatsItems.find((item) => item.id === activeModalHabitatId);
+      if (!hab) return;
+      const key = getHabitatRecordKey(hab);
+      if (isBuilt) habitatsBuiltState[key] = true;
+      else delete habitatsBuiltState[key];
+      saveHabitatsBuiltState();
+    }
+    function saveActiveHabitatNotes(value) {
+      const hab = habitatsItems.find((item) => item.id === activeModalHabitatId);
+      if (!hab) return;
+      const key = getHabitatRecordKey(hab);
+      if (String(value || '').length) habitatNotesState[key] = String(value);
+      else delete habitatNotesState[key];
+      saveHabitatNotesState();
+    }
+
     function renderHabitatModalContent(hab) {
       const displayTitle = translateHabitat(hab.name);
+      const recordKey = getHabitatRecordKey(hab);
+      const builtControl = document.getElementById('modal-habitat-built');
+      const notesControl = document.getElementById('modal-habitat-notes');
+      if (builtControl) builtControl.checked = Boolean(habitatsBuiltState[recordKey]);
+      if (notesControl) notesControl.value = habitatNotesState[recordKey] || '';
       const numLabel = hab.number ? `Habitat #${String(hab.number).padStart(3, '0')}` : `Habitat #${hab.id}`;
       document.getElementById('modal-habitat-num').textContent = numLabel;
 
