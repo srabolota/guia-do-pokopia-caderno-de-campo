@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guia-pokopia-shell-v47';
+const CACHE_NAME = 'guia-pokopia-shell-v48';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,15 @@ const APP_SHELL = [
   './guia-pokopia-icon-512.png',
   './guia-pokopia-icon-48.png',
   './tangrowth-professor.png',
-  './habitat-requirements-en.json'
+  './habitat-requirements-en.json',
+  './avatar-mudkip.png',
+  './avatar-gengar.png',
+  './avatar-ditto.png',
+  './avatar-pikachu.png',
+  './avatar-charmander.png',
+  './avatar-bulbasaur.png',
+  './avatar-squirtle.png',
+  './avatar-eevee.png'
 ];
 
 self.addEventListener('install', (event) => {
