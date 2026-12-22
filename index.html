@@ -3307,7 +3307,7 @@ const AVATARS = [
 
       try {
         const candidateBases = [
-          `${POKOPIAPI_BASE}/api/pokemon`,
+          `${POKOPIAPI_BASE}/api/v1/pokemon/`,
           `${POKOPIAPI_BASE}/api/v1/pokemon`,
           `${POKOPIAPI_BASE}/pokemon`,
         ];
@@ -3868,7 +3868,7 @@ const AVATARS = [
       // Se o item da listagem veio resumido e estamos online, tenta enriquecer via detalhe da API
       if (!poke._hasFullDetail && navigator.onLine) {
         const detailPaths = [
-          `${POKOPIAPI_BASE}/api/pokemon/${encodeURIComponent(poke.slug || poke.id)}`,
+          `${POKOPIAPI_BASE}/api/v1/pokemon/${encodeURIComponent(poke.slug || poke.id)}/`,
           `${POKOPIAPI_BASE}/api/v1/pokemon/${encodeURIComponent(poke.slug || poke.id)}`,
         ];
         for (const url of detailPaths) {
@@ -8398,7 +8398,7 @@ const AVATARS = [
       if (banner) banner.classList.remove('hidden');
       if (icon) icon.classList.add('animate-spin');
       try {
-        const bases = [`${POKOPIAPI_BASE}/api/items`, `${POKOPIAPI_BASE}/api/v1/items`, `${POKOPIAPI_BASE}/items`];
+        const bases = [`${POKOPIAPI_BASE}/api/v1/items/`, `${POKOPIAPI_BASE}/api/items`, `${POKOPIAPI_BASE}/items`];
         let endpoint = null, firstJson = null;
         for (const base of bases) { try { firstJson = await fetchJsonWithTimeout(`${base}?page=1&limit=100`); endpoint = base; break; } catch (e) {} }
         if (!firstJson || !endpoint) throw new Error('Endpoint /items indisponível');
