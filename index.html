@@ -2780,11 +2780,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v15') {
+        if (catalogVersion !== 'ptbr-v16') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v15');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v16');
         }
       } catch (e) {}
       try {
