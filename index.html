@@ -4904,7 +4904,7 @@ const AVATARS = [
             const slug = String(r.slug || '').toLowerCase();
             const naturalGrass = ['tall-grass','yellow-tall-grass','red-tall-grass','pink-tall-grass','dry-tall-grass','dry-yellow-tall-grass','dry-red-tall-grass','dry-pink-tall-grass','seabed-tall-grass'].includes(slug);
             const matchedItem = findCatalogItemForRequirement(r);
-            const canOpenItem = Boolean(matchedItem);
+            const canOpenItem = !naturalGrass && Boolean(matchedItem);
             const cardTag = canOpenItem ? 'button' : 'div';
             const clickAttr = canOpenItem ? `type="button" onclick="openItemDetailsById(this.dataset.itemId)" data-item-id="${escapeHtml(matchedItem.id)}" aria-label="Abrir ficha de ${escapeHtml(matchedItem.name)}"` : '';
             const linkMark = canOpenItem ? '<i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-accent"></i>' : '';
