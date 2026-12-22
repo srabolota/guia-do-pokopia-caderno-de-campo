@@ -135,7 +135,32 @@
     .dark .field-index-chip { background:#40334B !important; border-color:#5B4967 !important; color:#DEC9EF !important; }
     .dark .pokedex-card { background-image:linear-gradient(90deg,rgba(215,163,218,.15) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(197,164,221,.07) 25px 26px) !important; }
 
-  </style>
+      /* Estilo original do Passaporte restaurado a partir do commit 33269ef. */
+    .passport-card-gradient { background:linear-gradient(145deg,#A77ACB 0%,#825BA4 52%,#664681 100%); }
+    .passport-card-gradient[data-style="ditto"] { background:linear-gradient(145deg,#B38AD5 0%,#9469B4 55%,#6F4B8C 100%); }
+    .passport-card-gradient[data-style="rose"] { background:linear-gradient(145deg,#D994C4 0%,#B56E9D 55%,#804F80 100%); }
+    .passport-card-gradient[data-style="ocean"] { background:linear-gradient(145deg,#70AFC2 0%,#557FAD 55%,#515B91 100%); }
+    .passport-card-gradient[data-style="forest"] { background:linear-gradient(145deg,#82B39A 0%,#4F8A7D 55%,#355B70 100%); }
+    .passport-style-btn { display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid #E4D8EA; border-radius:13px; background:#F7F2FA; color:#5F5169; font-size:11px; font-weight:700; text-align:left; }
+    .dark .passport-style-btn { background:#211B29; border-color:#4A3B56; color:#E5D5F0; }
+    .passport-style-btn.is-selected { border-color:#A77ACB; box-shadow:0 0 0 2px rgba(167,122,203,.22); }
+    .passport-style-swatch { width:26px; height:26px; border-radius:8px; flex:none; }
+    .passport-style-ditto { background:linear-gradient(135deg,#B38AD5,#6F4B8C); }
+    .passport-style-rose { background:linear-gradient(135deg,#D994C4,#804F80); }
+    .passport-style-ocean { background:linear-gradient(135deg,#70AFC2,#515B91); }
+    .passport-style-forest { background:linear-gradient(135deg,#82B39A,#355B70); }
+
+    #card-avatar-box {
+      background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(195,156,224,.56)) !important;
+      border-color:rgba(255,255,255,.78) !important;
+      box-shadow:inset 0 1px 3px rgba(72,43,93,.16),0 2px 8px rgba(72,43,93,.12) !important;
+    }
+    .dark #card-avatar-box {
+      background:linear-gradient(145deg,rgba(179,138,213,.48),rgba(76,50,98,.76)) !important;
+      border-color:rgba(232,213,244,.38) !important;
+    }
+
+</style>
   <link rel="icon" type="image/png" sizes="48x48" href="./guia-pokopia-icon-48.png">
   <link rel="apple-touch-icon" href="./guia-pokopia-icon-192.png">
   <link rel="manifest" href="./manifest.json">
