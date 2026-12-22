@@ -386,20 +386,7 @@
       </section>
 
       <!-- ==================== TELA DO PROFESSOR TANGROWTH ==================== -->
-      <section id="screen-professor" data-screen="professor" class="hidden space-y-4">
-        <div class="rounded-3xl border border-[#DCCBE9] dark:border-[#594765] bg-gradient-to-br from-[#FCF9FE] via-[#F1E8F7] to-[#E8DDF1] dark:from-[#32283B] dark:via-[#392D45] dark:to-[#403148] p-5 shadow-md">
-          <div class="flex items-center gap-4">
-            <img src="./tangrowth-professor.png" alt="Professor Tangrowth" class="w-20 h-20 rounded-2xl border border-white/70 bg-white/70 object-contain shadow-sm" />
-            <div><p class="text-[10px] font-extrabold uppercase tracking-widest text-[#8563A0] dark:text-[#D3B9E7]">ASSISTENTE DO CADERNO</p><h2 class="mt-1 text-xl font-extrabold text-[#473650] dark:text-[#F5EDF9]">Professor Tangrowth</h2><p id="tangrowth-key-status-page" class="mt-1 text-xs text-[#796A83] dark:text-[#CFC6BC]">Especialista em Pokopia</p></div>
-          </div>
-          <p class="mt-4 text-sm leading-relaxed text-[#5F5169] dark:text-[#E5D5F0]">Converse com o professor sobre Pokémon, habitats, itens e construções do guia. As respostas da IA precisam de uma chave Gemini, salva somente neste navegador.</p>
-          <button type="button" onclick="openTangrowthModal()" class="mt-4 w-full rounded-2xl bg-accent px-4 py-3 text-sm font-bold text-white shadow-md transition hover:bg-accent-hover active:scale-[.99]"><span class="inline-flex items-center justify-center gap-2"><i data-lucide="messages-square" class="w-4 h-4"></i>Conversar com o Professor</span></button>
-        </div>
-        <div class="rounded-2xl border border-[#E6DAED] dark:border-dark-border bg-white dark:bg-dark-card p-4">
-          <h3 class="text-sm font-bold text-[#2A2421] dark:text-[#F4EEE7]">Como funciona</h3>
-          <p class="mt-1 text-xs leading-relaxed text-[#796A83] dark:text-[#A69D94]">O chat continua guardado nesta seção. Se ainda não ativou o professor, ao abrir a conversa você verá onde criar e inserir sua chave Gemini.</p>
-        </div>
-      </section>
+      <section id="screen-professor" data-screen="professor" class="hidden" aria-label="Conversa com o Professor Tangrowth"></section>
 
       <!-- ==================== TELA 2: POKÉDEX ==================== -->
       <section id="screen-pokedex" data-screen="pokedex" class="hidden space-y-3.5">
@@ -1035,7 +1022,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-pokemon-name"
-      class="hidden fixed inset-0 z-50 mx-auto max-w-md bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center"
+      class="hidden fixed inset-0 z-[110] mx-auto w-full max-w-md bg-cream dark:bg-dark-bg flex items-stretch justify-center"
       onclick="if(event.target === this) closePokemonModal()"
     >
       <div class="w-full max-h-[92dvh] bg-cream dark:bg-dark-bg rounded-t-3xl sm:rounded-3xl border-t sm:border border-[#E6DAED] dark:border-dark-border shadow-2xl flex flex-col overflow-hidden">
@@ -1448,7 +1435,7 @@
       class="hidden fixed inset-0 z-50 mx-auto max-w-md bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center"
       onclick="if(event.target === this) closeTangrowthModal()"
     >
-      <div class="w-full h-[88dvh] max-h-[92dvh] bg-cream dark:bg-dark-bg rounded-t-3xl sm:rounded-3xl border-t sm:border border-[#E6DAED] dark:border-dark-border shadow-2xl flex flex-col overflow-hidden">
+      <div class="w-full h-[100dvh] max-h-[100dvh] bg-cream dark:bg-dark-bg border-0 shadow-2xl flex flex-col overflow-hidden sm:h-[92dvh] sm:max-h-[92dvh] sm:rounded-3xl sm:border sm:border-[#E6DAED]">
 
         <!-- Cabeçalho do Chat (Limpo) -->
         <div class="sticky top-0 z-10 bg-white/95 dark:bg-dark-card/95 backdrop-blur-md px-4 py-3 border-b border-[#E6DAED] dark:border-dark-border flex items-center justify-between gap-2">
@@ -1563,7 +1550,7 @@
         </button>
 
         <!-- Aba 5: Professor Tangrowth -->
-        <button type="button" data-tab="professor" onclick="switchTab('professor')" class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition" aria-label="Professor Tangrowth">
+        <button type="button" data-tab="professor" onclick="openProfessorTab()" class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition" aria-label="Professor Tangrowth">
           <span class="tab-pill px-2 py-1 rounded-full flex items-center justify-center transition"><img src="./tangrowth-professor.png" alt="" class="h-6 w-6 object-contain" /></span>
           <span class="text-[10px] font-medium leading-none">Professor</span>
         </button>
@@ -2681,11 +2668,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v25') {
+        if (catalogVersion !== 'ptbr-v26') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v25');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v26');
         }
       } catch (e) {}
       try {
@@ -4064,8 +4051,9 @@ const AVATARS = [
           }
           if (req && typeof req === 'object') {
             const name = String(req.name || req.item?.name || req.itemName || req.label || req.title || '').trim();
+            const slug = String(req.slug || req.item?.slug || '').trim();
             const quantity = req.quantity ?? req.count ?? req.amount ?? req.qty ?? null;
-            return name ? { name: translateItemName(name, ({'tall grass':'tall-grass','yellow tall grass':'yellow-tall-grass','red tall grass':'red-tall-grass','pink tall grass':'pink-tall-grass','dry tall grass':'dry-tall-grass','seabed tall grass':'seabed-tall-grass'})[normalizeDictKey(name)] || ''), quantity } : null;
+            return name ? { name: translateItemName(name, slug || ({'tall grass':'tall-grass','yellow tall grass':'yellow-tall-grass','red tall grass':'red-tall-grass','pink tall grass':'pink-tall-grass','dry tall grass':'dry-tall-grass','seabed tall grass':'seabed-tall-grass'})[normalizeDictKey(name)] || ''), quantity, slug } : null;
           }
           return null;
         })
@@ -4863,7 +4851,7 @@ const AVATARS = [
       const key = normalizeDictKey(translateHabitat(hab?.name || ''));
       const rawKey = normalizeDictKey(hab?.name || '');
       const matched = VERIFIED_HABITAT_REQUIREMENTS.get(rawKey) || VERIFIED_HABITAT_REQUIREMENTS.get(key);
-      if (matched) return matched.map((r) => ({ name: translateItemName(r.name, r.slug || ({'tall grass':'tall-grass','yellow tall grass':'yellow-tall-grass','red tall grass':'red-tall-grass','pink tall grass':'pink-tall-grass','dry tall grass':'dry-tall-grass','seabed tall grass':'seabed-tall-grass'})[normalizeDictKey(r.name)] || ''), quantity: r.quantity }));
+      if (matched) return matched.map((r) => ({ name: translateItemName(r.name, r.slug || ({'tall grass':'tall-grass','yellow tall grass':'yellow-tall-grass','red tall grass':'red-tall-grass','pink tall grass':'pink-tall-grass','dry tall grass':'dry-tall-grass','seabed tall grass':'seabed-tall-grass'})[normalizeDictKey(r.name)] || ''), quantity: r.quantity, slug: r.slug || '' }));
       return Array.isArray(hab?.requirements) ? hab.requirements : [];
     }
 
@@ -4904,16 +4892,28 @@ const AVATARS = [
       const reqEl = document.getElementById('modal-habitat-requirements');
       const habitatRequirements = getHabitatRequirementsForDisplay(hab);
       const verifiedMaterials = !hab.requirements.length && habitatRequirements.length > 0;
+      const findCatalogItemForRequirement = (req) => {
+        const aliases = { 'grande árvore (qualquer)':'large-tree-any', 'large tree (any)':'large-tree-any', 'pedra grande':'large-boulder', 'large boulder':'large-boulder' };
+        const slug = String(req.slug || aliases[normalizeDictKey(req.name)] || '').toLowerCase();
+        if (slug) { const exact = itemsCatalog.find((item) => item.slug.toLowerCase() === slug); if (exact) return exact; }
+        const norm = normalizeDictKey(req.name);
+        return itemsCatalog.find((item) => normalizeDictKey(item.name) === norm) || null;
+      };
       reqEl.innerHTML = habitatRequirements.length
-        ? habitatRequirements.map((r) => r.slug === 'tall-grass' ? `
-            <div class="w-full text-left flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] border border-[#E0D2EB] dark:border-dark-border text-xs">
-              <span><span class="font-semibold text-[#2F3C34] dark:text-[#F1F1E9]">${escapeHtml(r.name)}</span><span class="block mt-1 text-[11px] leading-relaxed text-[#796A83] dark:text-[#CFC6BC]">Cresce quando Ditto usa Folhagem, habilidade que Bulbasaur ensina. Não é crafting.</span></span>
-              ${r.quantity ? `<span class="px-2 py-0.5 rounded-md bg-accent/12 text-accent text-[11px] font-bold shrink-0">×${escapeHtml(r.quantity)}</span>` : ''}
-            </div>` : `
-            <button type="button" onclick="openItemDetailsForName(this.dataset.itemName)" data-item-name="${escapeHtml(r.name)}" aria-label="Abrir item ${escapeHtml(r.name)}" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] border border-[#E0D2EB] dark:border-dark-border text-xs hover:border-accent/60 hover:bg-accent/5 transition">
-              <span class="font-semibold text-[#2F3C34] dark:text-[#F1F1E9]">${escapeHtml(r.name)}</span>
-              <span class="flex items-center gap-2 shrink-0">${r.quantity ? `<span class="px-2 py-0.5 rounded-md bg-accent/12 text-accent text-[11px] font-bold">×${escapeHtml(r.quantity)}</span>` : ''}<i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-accent"></i></span>
-            </button>`).join('') + (verifiedMaterials ? `<p class="text-[10px] text-[#806E91] dark:text-[#AAB8AA] pt-1">Requisitos confirmados · <a href="https://pokopia.gamertw.com/es/habitat/surprise-in-store" target="_blank" rel="noopener noreferrer" class="underline decoration-accent/50">fonte consultada</a></p>` : '')
+        ? habitatRequirements.map((r) => {
+            const slug = String(r.slug || '').toLowerCase();
+            const naturalGrass = ['tall-grass','yellow-tall-grass','red-tall-grass','pink-tall-grass','dry-tall-grass','dry-yellow-tall-grass','dry-red-tall-grass','dry-pink-tall-grass','seabed-tall-grass'].includes(slug);
+            const matchedItem = findCatalogItemForRequirement(r);
+            const canOpenItem = Boolean(matchedItem);
+            const cardTag = canOpenItem ? 'button' : 'div';
+            const clickAttr = canOpenItem ? `type="button" onclick="openItemDetailsById(this.dataset.itemId)" data-item-id="${escapeHtml(matchedItem.id)}" aria-label="Abrir ficha de ${escapeHtml(matchedItem.name)}"` : '';
+            const linkMark = canOpenItem ? '<i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-accent"></i>' : '';
+            const naturalNote = naturalGrass ? '<span class="block mt-1 text-[11px] leading-relaxed text-[#796A83] dark:text-[#CFC6BC]">É vegetação que cresce no cenário; não é uma receita de fabricação.</span>' : '';
+            return `<${cardTag} ${clickAttr} class="w-full text-left flex items-start justify-between gap-2 p-2.5 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] border border-[#E0D2EB] dark:border-dark-border text-xs ${canOpenItem ? 'hover:border-accent/60 hover:bg-accent/5 transition' : ''}">
+              <span><span class="font-semibold text-[#2F3C34] dark:text-[#F1F1E9]">${escapeHtml(r.name)}</span>${naturalNote}</span>
+              <span class="flex items-center gap-2 shrink-0">${r.quantity ? `<span class="px-2 py-0.5 rounded-md bg-accent/12 text-accent text-[11px] font-bold">×${escapeHtml(r.quantity)}</span>` : ''}${linkMark}</span>
+            </${cardTag}>`;
+          }).join('') + (verifiedMaterials ? `<p class="text-[10px] text-[#806E91] dark:text-[#AAB8AA] pt-1">Requisitos confirmados · <a href="https://pokopia.gamertw.com/es/habitat/surprise-in-store" target="_blank" rel="noopener noreferrer" class="underline decoration-accent/50">fonte consultada</a></p>` : '')
         : `<p class="text-xs text-[#8A7A96] dark:text-[#968D84]">Materiais ainda não confirmados para este habitat.</p>`;
 
       const weatherEl = document.getElementById('modal-habitat-weather');
@@ -8227,8 +8227,9 @@ const AVATARS = [
       return translateWithDict(DICIONARIO_EXATO, raw);
     }
 
-    function normalizeItemRecipe(raw) {
-      const source = raw.craftingRecipe ?? raw.recipe ?? raw.ingredients ?? raw.materials ?? raw.crafting ?? raw.requirements ?? null;
+    function normalizeItemRecipe(raw, options = {}) {
+      const hasApiRecipe = Object.prototype.hasOwnProperty.call(raw, 'craftingRecipe');
+      const source = hasApiRecipe ? raw.craftingRecipe : (Array.isArray(raw.recipe) ? raw.recipe : (options.allowMaterials ? raw.materials : null));
       if (!source) return [];
       const arr = Array.isArray(source) ? source : Array.isArray(source.ingredients) ? source.ingredients : Array.isArray(source.materials) ? source.materials : typeof source === 'string' ? source.split(/[,;\n]+/) : [source];
       return arr.map((entry) => {
@@ -8386,7 +8387,7 @@ const AVATARS = [
       if (!raw || typeof raw !== 'object') return null;
       const id = String(raw.id ?? raw._id ?? raw.slug ?? raw.name ?? `bld-${idx + 1}`);
       const rawName = String(raw.name || raw.title || `Construção #${idx + 1}`).trim();
-      return { id, number: extractNumericDex(raw.number ?? raw.id) || idx + 1, name: translateWithExactDict(rawName), category: translateWithExactDict(String(raw.category || raw.type || 'Infraestrutura').trim()) || 'Infraestrutura', description: String(raw.description || raw.summary || raw.notes || '').trim(), materials: normalizeItemRecipe(raw), imageUrl: String(raw.imageUrl || raw.image_url || raw.image || '').trim() };
+      return { id, number: extractNumericDex(raw.number ?? raw.id) || idx + 1, name: translateWithExactDict(rawName), category: translateWithExactDict(String(raw.category || raw.type || 'Infraestrutura').trim()) || 'Infraestrutura', description: String(raw.description || raw.summary || raw.notes || '').trim(), materials: normalizeItemRecipe(raw, { allowMaterials: true }), imageUrl: String(raw.imageUrl || raw.image_url || raw.image || '').trim() };
     }
 
     async function fetchAllItemsFromAPI(showProgressToast = false) {
@@ -8406,16 +8407,18 @@ const AVATARS = [
         const append = (list) => { let n = 0; for (const raw of list) { const item = normalizeItemRecord(raw); if (!item || seen.has(item.id)) continue; seen.add(item.id); collected.push(item); n++; } return n; };
         const first = extractApiPagePayload(firstJson); append(first.items);
         let page = 1, next = first.nextUrl, totalPages = first.totalPages;
+        const pageSize = Number(firstJson?.pagination?.limit || firstJson?.meta?.limit || first.items.length || 100);
+        const maxPages = totalPages || Math.ceil((first.total || DEFAULT_ITEMS_TOTAL) / pageSize);
         let more = Boolean(next || first.hasNext || (totalPages ? page < totalPages : first.items.length >= 20));
         if (progress) progress.textContent = first.total ? `${collected.length}/${first.total}` : `${collected.length}`;
-        while (more && page < 40) {
+        while (more && page < maxPages) {
           page++;
-          const url = next ? (next.startsWith('http') ? next : `${POKOPIAPI_BASE}${next.startsWith('/') ? '' : '/'}${next}`) : `${endpoint}?page=${page}&limit=${first.items.length || 100}`;
+          const url = next ? (next.startsWith('http') ? next : `${POKOPIAPI_BASE}${next.startsWith('/') ? '' : '/'}${next}`) : `${endpoint}?page=${page}&limit=${pageSize}`;
           let json; try { json = await fetchJsonWithTimeout(url); } catch (e) { break; }
           const payload = extractApiPagePayload(json), added = append(payload.items);
           if (progress) progress.textContent = payload.total ? `${collected.length}/${payload.total}` : `${collected.length}`;
           totalPages = payload.totalPages || totalPages; next = payload.nextUrl;
-          more = payload.items.length > 0 && added > 0 && (totalPages ? page < totalPages : Boolean(next || payload.hasNext || payload.items.length >= (first.items.length || 100)));
+          more = payload.items.length > 0 && added > 0 && (totalPages ? page < totalPages : Boolean(next || payload.hasNext || page < maxPages));
         }
         if (collected.length) { collected.sort((a,b) => a.name.localeCompare(b.name,'pt-BR')); itemsCatalog = collected; saveItemsCache(itemsCatalog); renderItemFilterControls(); renderItemsCatalog(); renderHomeProgressCards(); if (showProgressToast) showToast(`Itens sincronizados (${itemsCatalog.length})!`); }
       } catch (e) {
@@ -9002,8 +9005,16 @@ const AVATARS = [
       switchTab('inicio', { fromBack: true });
     }
 
+    let professorReturnTab = 'inicio';
+    function openProfessorTab() {
+      professorReturnTab = activeGuideTab === 'professor' ? 'inicio' : activeGuideTab;
+      switchTab('professor');
+      openTangrowthModal();
+    }
+
     function switchTab(tabName, options = {}) {
       if (!document.querySelector(`[data-screen="${tabName}"]`)) return;
+      toggleSideNavigation(true);
       if (tabName !== activeGuideTab && !options.fromBack) guideTabHistory.push(activeGuideTab);
       activeGuideTab = tabName;
       const backButton = document.getElementById('header-back-btn');
@@ -9308,6 +9319,11 @@ document.querySelectorAll('.overflow-x-auto').forEach(el => {
       const modal = document.getElementById('tangrowth-modal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
+      if (activeGuideTab === 'professor') {
+        const returnTab = professorReturnTab || 'inicio';
+        if (guideTabHistory[guideTabHistory.length - 1] === returnTab) guideTabHistory.pop();
+        switchTab(returnTab, { fromBack: true });
+      }
     }
 
     function clearTangrowthChat() {
