@@ -1022,7 +1022,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-pokemon-name"
-      class="hidden fixed inset-0 z-[110] mx-auto w-full max-w-md bg-cream dark:bg-dark-bg flex items-stretch justify-center"
+      class="hidden fixed inset-0 z-[90] mx-auto w-full max-w-md bg-cream dark:bg-dark-bg flex items-stretch justify-center"
       onclick="if(event.target === this) closePokemonModal()"
     >
       <div class="w-full max-h-[92dvh] bg-cream dark:bg-dark-bg rounded-t-3xl sm:rounded-3xl border-t sm:border border-[#E6DAED] dark:border-dark-border shadow-2xl flex flex-col overflow-hidden">
@@ -1432,7 +1432,7 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="tangrowth-modal-title"
-      class="hidden fixed inset-0 z-50 mx-auto max-w-md bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center"
+      class="hidden fixed inset-0 z-[90] mx-auto w-full max-w-md bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center"
       onclick="if(event.target === this) closeTangrowthModal()"
     >
       <div class="w-full h-[100dvh] max-h-[100dvh] bg-cream dark:bg-dark-bg border-0 shadow-2xl flex flex-col overflow-hidden sm:h-[92dvh] sm:max-h-[92dvh] sm:rounded-3xl sm:border sm:border-[#E6DAED]">
@@ -1453,8 +1453,8 @@
             <button type="button" onclick="clearTangrowthChat()" aria-label="Limpar conversa" title="Limpar conversa" class="w-8 h-8 rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border flex items-center justify-center text-[#796A83] dark:text-[#A69D94] hover:text-rose-500 hover:border-rose-400/60 transition active:scale-95">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
-            <button type="button" onclick="closeTangrowthModal()" aria-label="Fechar chat" class="w-8 h-8 rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border flex items-center justify-center text-[#796A83] dark:text-[#A69D94] hover:text-accent transition active:scale-95">
-              <i data-lucide="x" class="w-4 h-4"></i>
+            <button type="button" onclick="closeTangrowthModal()" aria-label="Voltar à tela anterior" title="Voltar" class="w-8 h-8 rounded-xl bg-[#F7F2FA] dark:bg-[#211B29] border border-[#E4D8EA] dark:border-dark-border flex items-center justify-center text-[#796A83] dark:text-[#A69D94] hover:text-accent transition active:scale-95">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
@@ -2094,6 +2094,23 @@ const DICIONARIO_EXATO = {
       'green meadow': 'Gramado Verde',
       'green grassland': 'Gramado Verde',
       'herbazal': 'Gramado',
+      'factory warehouse': 'Armazém de Fábrica',
+      'factory storage': 'Armazém de Fábrica',
+      'armazén de fábrica': 'Armazém de Fábrica',
+      'almacén de fábrica': 'Armazém de Fábrica',
+      'almacen de fabrica': 'Armazém de Fábrica',
+      'almacen de oficina': 'Armazém de Escritório',
+      'office warehouse': 'Armazém de Escritório',
+      'office storeroom': 'Armazém de Escritório',
+      'zona de picoteo en almacen': 'Área de Lanches no Armazém',
+      'zona de picoteo en almacén': 'Área de Lanches no Armazém',
+      'factory storage': 'Armazém de Fábrica',
+      'almacén de fábrica': 'Armazém de Fábrica',
+      'armazém de fábrica': 'Armazém de Fábrica',
+      'office warehouse': 'Armazém de Escritório',
+      'office storeroom': 'Armazém de Escritório',
+      'almacén de oficina': 'Armazém de Escritório',
+      'armazém de escritório': 'Armazém de Escritório',
       'tall grass': 'Grama Alta',
       'hierba alta': 'Grama Alta',
       'pradera florida': 'Pradaria Florida',
@@ -2668,11 +2685,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v26') {
+        if (catalogVersion !== 'ptbr-v28') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v26');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v28');
         }
       } catch (e) {}
       try {
@@ -4891,7 +4908,8 @@ const AVATARS = [
 
       const reqEl = document.getElementById('modal-habitat-requirements');
       const habitatRequirements = getHabitatRequirementsForDisplay(hab);
-      const verifiedMaterials = !hab.requirements.length && habitatRequirements.length > 0;
+      const habitatSourceRow = VERIFIED_HABITAT_REQUIREMENTS_DATA.find((row) => normalizeDictKey(row.apiName) === normalizeDictKey(hab.name) || normalizeDictKey(translateHabitat(row.apiName)) === normalizeDictKey(hab.name) || normalizeDictKey(row.displayName) === normalizeDictKey(hab.name));
+      const verifiedMaterials = Boolean(habitatSourceRow && habitatRequirements.length > 0);
       const findCatalogItemForRequirement = (req) => {
         const aliases = { 'grande árvore (qualquer)':'large-tree-any', 'large tree (any)':'large-tree-any', 'pedra grande':'large-boulder', 'large boulder':'large-boulder' };
         const slug = String(req.slug || aliases[normalizeDictKey(req.name)] || '').toLowerCase();
@@ -9014,6 +9032,13 @@ const AVATARS = [
 
     function switchTab(tabName, options = {}) {
       if (!document.querySelector(`[data-screen="${tabName}"]`)) return;
+      // A aba lateral fica acima do chat; ao escolher outra, feche o painel sem executar o retorno automático do Professor.
+      if (typeof tangrowthModalOpen !== 'undefined' && tangrowthModalOpen && tabName !== 'professor') {
+        tangrowthModalOpen = false;
+        document.getElementById('tangrowth-modal')?.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (guideTabHistory[guideTabHistory.length - 1] === 'professor') guideTabHistory.pop();
+      }
       toggleSideNavigation(true);
       if (tabName !== activeGuideTab && !options.fromBack) guideTabHistory.push(activeGuideTab);
       activeGuideTab = tabName;
@@ -9323,6 +9348,9 @@ document.querySelectorAll('.overflow-x-auto').forEach(el => {
         const returnTab = professorReturnTab || 'inicio';
         if (guideTabHistory[guideTabHistory.length - 1] === returnTab) guideTabHistory.pop();
         switchTab(returnTab, { fromBack: true });
+      } else {
+        const backButton = document.getElementById('header-back-btn');
+        if (backButton && !backButton.classList.contains('hidden')) goBackTab();
       }
     }
 
