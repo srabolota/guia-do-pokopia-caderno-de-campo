@@ -1,4 +1,4 @@
-const CACHE_NAME = 'guia-pokopia-shell-v46';
+const CACHE_NAME = 'guia-pokopia-shell-v47';
 const APP_SHELL = [
   './',
   './index.html',
