@@ -2,9 +2,9 @@
 
 Versão em desenvolvimento de um guia comunitário não oficial, em português brasileiro.
 
-## Direção visual da versão 0.1
+## Direção visual e navegação
 
-A tela inicial funciona como página de abertura de um caderno de expedição. A paleta agora é lilás claro inspirada no Ditto e lilás profundo no modo escuro; as seções Caderno, Pokémon, Habitats e Guias ficam em coluna vertical; o Passaporte continua acessível pelo botão de perfil no canto superior esquerdo no lado direito, adaptadas para celular, com uma setinha ao lado; barra e seta são controles flutuantes sobre o conteúdo e não deslocam a página. A navegação, os recursos e os dados pessoais foram preservados.
+A abertura tem uma busca rápida exclusiva para Pokémon (nome, tipo ou especialidade), com atalhos separados para a Pokédex completa e o catálogo de habitats. Os cartões de Itens e Construções ficam na área de progresso porque servem para consultar as listas e acompanhar, respectivamente, o que foi coletado e construído. A barra flutuante mostra Caderno, Pokémon, Habitats e Guias; o Passaporte abre pelo botão de perfil no topo. A paleta lilás é inspirada no Ditto. A seta fica ao lado da barra, e os dois controles flutuam sobre o guia sem alterar o fluxo ou a largura da página.
 
 ## Atualização desta cópia
 

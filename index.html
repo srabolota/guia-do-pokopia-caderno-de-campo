@@ -295,78 +295,40 @@
             <p class="field-guide-kicker text-[9px] font-extrabold uppercase">ANOTAÇÃO DE CAMPO</p>
             <h2 class="tracking-tight mt-1">Sua próxima descoberta</h2>
             <p class="text-xs leading-relaxed mt-1 max-w-[92%]">
-              Pesquise no caderno, encontre Pokémon e registre os habitats que quer montar.
+              Encontre um Pokémon por nome, tipo ou especialidade; depois consulte o habitat dele.
             </p>
 
-            <!-- Pesquisa Unificada -->
+            <!-- Busca rápida de Pokémon: filtros completos ficam na Pokédex -->
             <label class="mt-4 flex items-center gap-2.5 bg-white/85 dark:bg-[#1B1816]/80 backdrop-blur-md rounded-xl px-3.5 py-2.5 shadow-xs border border-[#DDE4D6] dark:border-white/10 cursor-text">
               <i data-lucide="search" class="w-4 h-4 text-[#6D8B73] dark:text-[#A9C3AB] shrink-0"></i>
               <input
                 type="text"
-                placeholder="Buscar Pokémon, habitats, golpes..."
+                aria-label="Buscar Pokémon por nome, tipo ou especialidade"
+                placeholder="Nome, tipo ou especialidade do Pokémon..."
                 onkeydown="if(event.key==='Enter' && this.value.trim()){ switchTab('pokedex'); setPokedexSearch(this.value); document.getElementById('pokedex-search-input').value = this.value; }"
                 class="w-full bg-transparent text-xs text-[#2A2421] dark:text-[#F4EEE7] placeholder:text-[#756D65] dark:placeholder:text-[#A89F96] focus:outline-none"
               />
             </label>
 
-            <!-- 4 Atalhos / Contadores Globais (seção 11.1) -->
             <div class="grid grid-cols-2 gap-2 mt-3.5">
-              <button
-                type="button"
-                onclick="switchTab('pokedex')"
-                class="bg-white/60 hover:bg-white/80 dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-2.5 py-2 text-left transition active:scale-95 border border-[#E1E5DA] dark:border-white/10"
-              >
-                <span class="block text-[9px] font-semibold uppercase tracking-wider text-[#718071] dark:text-[#C0CBBE] truncate">Pokémon</span>
-                <span class="block text-xs font-bold text-[#34463A] dark:text-white mt-0.5">311</span>
+              <button type="button" onclick="switchTab('pokedex')" class="bg-white/70 hover:bg-white dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-3 py-2.5 text-left transition border border-[#E1D5E8] dark:border-white/10">
+                <span class="flex items-center gap-2 text-[11px] font-bold text-[#604B6B] dark:text-[#E5D5F0]"><i data-lucide="search" class="w-4 h-4"></i>Abrir Pokédex</span>
+                <span class="block text-[9px] mt-1 text-[#796A83] dark:text-[#CFC6BC]">Filtros e ficha completa</span>
               </button>
-
-              <button
-                type="button"
-                onclick="switchTab('habitats')"
-                class="bg-white/60 hover:bg-white/80 dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-2.5 py-2 text-left transition active:scale-95 border border-[#E1E5DA] dark:border-white/10"
-              >
-                <span class="block text-[9px] font-semibold uppercase tracking-wider text-[#718071] dark:text-[#C0CBBE] truncate">Habitats</span>
-                <span class="block text-xs font-bold text-[#34463A] dark:text-white mt-0.5">212</span>
-              </button>
-
-              <div class="bg-white/60 dark:bg-black/15 backdrop-blur-xs rounded-xl px-2.5 py-2 text-left border border-[#E1E5DA] dark:border-white/10">
-                <span class="block text-[9px] font-semibold uppercase tracking-wider text-[#718071] dark:text-[#C0CBBE] truncate">Locais</span>
-                <span class="block text-xs font-bold text-[#34463A] dark:text-white mt-0.5">5</span>
-              </div>
-
-              <button
-                type="button"
-                onclick="switchTab('itens')"
-                class="bg-white/60 hover:bg-white/80 dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-2.5 py-2 text-left transition active:scale-95 border border-[#E1E5DA] dark:border-white/10"
-              >
-                <span class="block text-[9px] font-semibold uppercase tracking-wider text-[#718071] dark:text-[#C0CBBE] truncate">Itens</span>
-                <span id="hero-items-count" class="block text-xs font-bold text-[#34463A] dark:text-white mt-0.5">1.262</span>
+              <button type="button" onclick="switchTab('habitats'); switchHabitatMode('catalog')" class="bg-white/70 hover:bg-white dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-3 py-2.5 text-left transition border border-[#E1D5E8] dark:border-white/10">
+                <span class="flex items-center gap-2 text-[11px] font-bold text-[#604B6B] dark:text-[#E5D5F0]"><i data-lucide="sprout" class="w-4 h-4"></i>Ver habitats</span>
+                <span class="block text-[9px] mt-1 text-[#796A83] dark:text-[#CFC6BC]">Requisitos e Pokémon encontrados</span>
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Índice rápido da expedição -->
-        <section class="field-note-card rounded-2xl p-4 overflow-hidden">
-          <div class="flex items-start gap-3 pr-3">
-            <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E7EFE4] text-[#66846C] dark:bg-[#344438] dark:text-[#B8CCB6]"><i data-lucide="map" class="h-4 w-4"></i></span>
-            <div class="min-w-0 flex-1">
-              <p class="field-note-label text-[9px] font-extrabold uppercase text-[#8C8875] dark:text-[#B8B39E]">ÍNDICE DA EXPEDIÇÃO</p>
-              <h3 class="mt-0.5 text-sm font-bold text-[#37463A] dark:text-[#F0F1E8]">Por onde vamos?</h3>
-              <p class="mt-1 text-[11px] leading-relaxed text-[#74776B] dark:text-[#B0B5A9]">Abra uma seção e continue suas anotações de campo.</p>
-            </div>
-          </div>
-          <div class="mt-3 grid grid-cols-2 gap-2">
-            <button type="button" onclick="switchTab('pokedex')" class="flex items-center justify-between rounded-xl border border-[#E0D2EB] bg-white/70 px-3 py-2.5 text-left text-[11px] font-bold text-[#4C6651] transition hover:bg-white dark:border-[#594765] dark:bg-[#29342B] dark:text-[#D1E0CF]">
-              <span class="flex items-center gap-2"><i data-lucide="scan-line" class="h-4 w-4"></i>Encontrar Pokémon</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-            </button>
-            <button type="button" onclick="switchTab('habitats')" class="flex items-center justify-between rounded-xl border border-[#E5D9D4] bg-white/70 px-3 py-2.5 text-left text-[11px] font-bold text-[#886B60] transition hover:bg-white dark:border-[#594A44] dark:bg-[#342B28] dark:text-[#E0C8BB]">
-              <span class="flex items-center gap-2"><i data-lucide="sprout" class="h-4 w-4"></i>Montar habitat</span><i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
-            </button>
-          </div>
-        </section>
+        <div class="px-1 pt-1">
+          <p class="text-[9px] font-extrabold uppercase tracking-wider text-[#8563A0] dark:text-[#D3B9E7]">COLEÇÕES E ACOMPANHAMENTO</p>
+          <p class="mt-0.5 text-[11px] text-[#796A83] dark:text-[#B8ACC2]">Esses catálogos guardam seu progresso; toque para abrir a lista completa.</p>
+        </div>
 
-        <!-- Cartão de Progresso: Itens (seção 11.1) -->
+        <!-- Catálogo de coleta: itens que você pode registrar como encontrados -->
         <button
           type="button"
           onclick="switchTab('itens')"
@@ -375,7 +337,7 @@
           <div class="pointer-events-none absolute -right-4 -bottom-4 opacity-[0.06] dark:opacity-[0.08] text-accent"><i data-lucide="package" class="w-28 h-28"></i></div>
           <div class="relative z-10">
             <div class="flex items-start justify-between gap-2">
-              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Itens</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Itens consumíveis, decorações, materiais e receitas.</p></div>
+              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Itens</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Abra o catálogo para pesquisar materiais, alimentos e decorações e marcar o que já encontrou.</p></div>
               <span class="w-7 h-7 rounded-lg bg-[#F7F2FA] dark:bg-[#392F42] flex items-center justify-center text-accent shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
             </div>
             <div class="mt-3.5">
@@ -386,7 +348,7 @@
           </div>
         </button>
 
-        <!-- Cartão de Coleção: Construções (seção 11.1) -->
+        <!-- Lista de construções: acompanhe o que já montou e consulte requisitos -->
         <button
           type="button"
           onclick="switchTab('construcoes')"
@@ -395,7 +357,7 @@
           <div class="pointer-events-none absolute -right-4 -bottom-4 opacity-[0.06] dark:opacity-[0.08] text-accent"><i data-lucide="building-2" class="w-28 h-28"></i></div>
           <div class="relative z-10">
             <div class="flex items-start justify-between gap-2">
-              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Construções</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Estruturas construíveis e os seus requisitos.</p></div>
+              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Construções</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Abra a lista para consultar materiais e acompanhar quais estruturas já montou.</p></div>
               <span class="w-7 h-7 rounded-lg bg-[#F7F2FA] dark:bg-[#392F42] flex items-center justify-center text-accent shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
             </div>
             <div class="mt-3 flex items-center justify-between gap-2">
@@ -2780,11 +2742,11 @@ const AVATARS = [
     function loadState() {
       try {
         const catalogVersion = localStorage.getItem('guia-pokopia-catalog-lang');
-        if (catalogVersion !== 'ptbr-v16') {
+        if (catalogVersion !== 'ptbr-v19') {
           localStorage.removeItem(STORAGE_KEYS.POKEDEX_CACHE);
           localStorage.removeItem(STORAGE_KEYS.HABITATS_CACHE);
           localStorage.removeItem(STORAGE_KEYS.ITEMS_CACHE);
-          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v16');
+          localStorage.setItem('guia-pokopia-catalog-lang', 'ptbr-v19');
         }
       } catch (e) {}
       try {
@@ -3659,6 +3621,8 @@ const AVATARS = [
 
     function setPokedexSearch(value) {
       pokedexFilters.search = value;
+      const searchInput = document.getElementById('pokedex-search-input');
+      if (searchInput) searchInput.value = value;
       const clearBtn = document.getElementById('pokedex-search-clear');
       if (clearBtn) {
         clearBtn.classList.toggle('hidden', !value.trim());
