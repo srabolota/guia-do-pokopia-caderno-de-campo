@@ -114,32 +114,6 @@
     .dark .bg-white { background-color: #222D27 !important; }
     [class~="rounded-2xl"] { border-radius: 1.35rem !important; }
     [class~="rounded-3xl"] { border-radius: 1.8rem !important; }
-    /* A navegação vira uma trilha superior, em vez de uma barra inferior fixa. */
-    nav[aria-label="Navegação principal"] {
-      position: fixed !important;
-      inset: 58px auto auto 50% !important;
-      transform: translateX(-50%);
-      width: min(100%, 28rem);
-      background: rgba(249, 250, 244, .97) !important;
-      border: 1px solid #E0D2EB !important;
-      border-top: 0 !important;
-      box-shadow: 0 10px 24px rgba(57, 81, 64, .10);
-      border-radius: 0 0 22px 22px;
-      padding: 5px 8px max(7px, env(safe-area-inset-bottom)) !important;
-    }
-    .dark nav[aria-label="Navegação principal"] { background: rgba(27, 38, 32, .98) !important; }
-    nav[aria-label="Navegação principal"] > div { gap: 3px !important; }
-    .tab-btn { min-height: 49px; flex-direction: row !important; gap: 5px !important; }
-    .tab-btn .tab-pill { min-width: 30px; min-height: 30px; padding-inline: 7px !important; }
-    .tab-btn > span:last-child { font-size: 9px !important; }
-    .tab-btn.text-accent .tab-pill { background-color: rgba(120, 149, 126, .18) !important; }
-    main.flex-1 { padding-top: 3.7rem !important; padding-bottom: 1.25rem !important; }
-    @media (max-width: 370px) {
-      nav[aria-label="Navegação principal"] { padding-inline: 3px !important; }
-      .tab-btn { gap: 2px !important; }
-      .tab-btn > span:last-child { font-size: 8px !important; }
-    }
-
     /* Paleta lilás inspirada no Ditto; variação escura mantém o mesmo matiz. */
     :root { --ditto-lilac: #B38AD5; --ditto-lilac-soft: #F2EAF8; }
     html { background: #F7F1FB; }
@@ -160,79 +134,7 @@
     .dark .field-note-card { background:linear-gradient(135deg,#302637,#2A2330) !important; border-color:#51415D !important; }
     .dark .field-index-chip { background:#40334B !important; border-color:#5B4967 !important; color:#DEC9EF !important; }
     .dark .pokedex-card { background-image:linear-gradient(90deg,rgba(215,163,218,.15) 0 1px,transparent 1px 100%),repeating-linear-gradient(180deg,transparent 0 25px,rgba(197,164,221,.07) 25px 26px) !important; }
-    :root { --nav-rail-width:66px; --nav-rail-right:max(0px, calc((100vw - 448px)/2 - 66px)); --nav-toggle-right:max(0px, calc((100vw - 448px)/2)); }
-    nav[aria-label="Navegação principal"] {
-      position:fixed !important; top:50% !important; right:var(--nav-rail-right) !important; left:auto !important; bottom:auto !important;
-      transform:translateY(-50%) !important; transform-origin:right center; z-index:100 !important; isolation:isolate; overflow:visible !important;
-      width:var(--nav-rail-width) !important; max-width:var(--nav-rail-width) !important; height:auto; max-height:calc(100dvh - 16px);
-      background:rgba(246,239,251,.97) !important; border:1px solid #DDCDE9 !important; border-radius:20px 0 0 20px !important;
-      box-shadow:0 8px 25px rgba(75,51,91,.16) !important; padding:8px 4px !important;
-    }
-    .dark nav[aria-label="Navegação principal"] { background:rgba(43,34,52,.98) !important; border-color:#584765 !important; }
-    nav[aria-label="Navegação principal"] > div { display:flex !important; flex-direction:column !important; gap:5px !important; }
-    .tab-btn { width:100%; min-height:50px !important; flex-direction:column !important; gap:1px !important; padding:3px 1px !important; }
-    .tab-btn .tab-pill { min-width:30px; min-height:30px; padding-inline:5px !important; }
-    .tab-btn > span:last-child { font-size:8px !important; line-height:1.05 !important; text-align:center; white-space:normal; max-width:60px; }
-    .tab-btn.text-accent .tab-pill { background-color:rgba(179,138,213,.22) !important; }
-    .relative.mx-auto.min-h-dvh.max-w-md { width:min(100%, 28rem) !important; max-width:28rem !important; margin-inline:auto !important; }
-    main.flex-1 { padding-top:.75rem !important; padding-bottom:1.25rem !important; }
-    .nav-collapse-toggle { position:fixed !important; top:50% !important; right:calc(var(--nav-rail-right) + var(--nav-rail-width)) !important; left:auto !important; bottom:auto !important; transform:translateY(-50%) !important; z-index:101 !important; width:28px; height:44px; border:1px solid #DDCDE9; border-right:0; border-radius:14px 0 0 14px; background:#F6EFFB; color:#76558E; display:flex; align-items:center; justify-content:center; box-shadow:-4px 2px 10px rgba(75,51,91,.12); transition:right .22s ease,border-radius .22s ease; }
-    .dark .nav-collapse-toggle { background:#2B2234; color:#D8BCEB; border-color:#584765; }
-    .nav-collapse-toggle i { width:16px; height:16px; }
-    nav[aria-label="Navegação principal"] { transition:transform .42s cubic-bezier(.2,.85,.25,1), box-shadow .32s ease, opacity .25s ease !important; }
-    nav[aria-label="Navegação principal"] .tab-btn { transition:transform .28s ease, opacity .22s ease, background-color .2s ease !important; }
-    html.nav-collapsed nav[aria-label="Navegação principal"] { transform:translate(112%,-50%) rotateY(-12deg) scale(.94) !important; opacity:.2; box-shadow:none !important; }
-    html.nav-collapsed nav[aria-label="Navegação principal"] .tab-btn { transform:translateX(18px) scale(.92); opacity:.35; }
-    .nav-collapse-toggle { transition:right .42s cubic-bezier(.2,.85,.25,1),transform .42s cubic-bezier(.2,.85,.25,1),border-radius .22s ease !important; }
-    html.nav-collapsed .nav-collapse-toggle { right:var(--nav-toggle-right) !important; border-right:1px solid #DDCDE9; border-radius:14px; }
-    @media (max-width:370px) { :root { --nav-rail-width:62px; --nav-rail-right:0px; --nav-toggle-right:0px; } }
-    @media (prefers-reduced-motion: reduce) { nav[aria-label="Navegação principal"], nav[aria-label="Navegação principal"] .tab-btn, .nav-collapse-toggle { transition:none !important; transform:none !important; } html.nav-collapsed nav[aria-label="Navegação principal"] { transform:translateX(112%) !important; } }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-field-guide { animation: field-guide-arrive .45s ease-out both; }
-      @keyframes field-guide-arrive { from { opacity: .75; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    }
-
-    /* Gradiente do cartão de Passaporte observado na captura 10.6 */
-    .passport-card-gradient { background:linear-gradient(145deg,#A77ACB 0%,#825BA4 52%,#664681 100%); }
-    .passport-card-gradient[data-style="ditto"] { background:linear-gradient(145deg,#B38AD5 0%,#9469B4 55%,#6F4B8C 100%); }
-    .passport-card-gradient[data-style="rose"] { background:linear-gradient(145deg,#D994C4 0%,#B56E9D 55%,#804F80 100%); }
-    .passport-card-gradient[data-style="ocean"] { background:linear-gradient(145deg,#70AFC2 0%,#557FAD 55%,#515B91 100%); }
-    .passport-card-gradient[data-style="forest"] { background:linear-gradient(145deg,#82B39A 0%,#4F8A7D 55%,#355B70 100%); }
-    .passport-style-btn { display:flex; align-items:center; gap:9px; padding:9px 10px; border:1px solid #E4D8EA; border-radius:13px; background:#F7F2FA; color:#5F5169; font-size:11px; font-weight:700; text-align:left; }
-    .dark .passport-style-btn { background:#211B29; border-color:#4A3B56; color:#E5D5F0; }
-    .passport-style-btn.is-selected { border-color:#A77ACB; box-shadow:0 0 0 2px rgba(167,122,203,.22); }
-    .passport-style-swatch { width:26px; height:26px; border-radius:8px; flex:none; }
-    .passport-style-ditto { background:linear-gradient(135deg,#B38AD5,#6F4B8C); }
-    .passport-style-rose { background:linear-gradient(135deg,#D994C4,#804F80); }
-    .passport-style-ocean { background:linear-gradient(135deg,#70AFC2,#515B91); }
-    .passport-style-forest { background:linear-gradient(135deg,#82B39A,#355B70); }
-
-    /* Esconder barra de rolagem horizontal mantendo funcionalidade */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Prevenir seleção de texto ao segurar o toque nos cards da Pokédex */
-    .pokedex-card {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-    }
-    /* Animação de digitação do Professor Tangrowth */
-    @keyframes tangrowth-bounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
-      40% { transform: translateY(-4px); opacity: 1; }
-    }
-    .tangrowth-dot {
-      animation: tangrowth-bounce 1.2s infinite ease-in-out;
-    }
-    .tangrowth-dot:nth-child(2) { animation-delay: 0.15s; }
-    .tangrowth-dot:nth-child(3) { animation-delay: 0.3s; }
   </style>
   <link rel="icon" type="image/png" sizes="48x48" href="./guia-pokopia-icon-48.png">
   <link rel="apple-touch-icon" href="./guia-pokopia-icon-192.png">
@@ -245,36 +147,13 @@
   <div class="relative mx-auto min-h-dvh max-w-md bg-cream dark:bg-dark-bg bg-fieldguide-pattern shadow-xl flex flex-col transition-colors duration-200">
 
     <!-- Cabeçalho Fixo Superior -->
-    <header class="sticky top-0 z-30 bg-cream/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-[#E6DAED]/70 dark:border-dark-border/80 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-1.5">
-      <button id="header-back-btn" type="button" onclick="goBackTab()" aria-label="Voltar à tela anterior" title="Voltar" class="hidden w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
-      <!-- Atalho para Passaporte -->
-      <button
-        type="button"
-        onclick="switchTab('passaporte')"
-        aria-label="Abrir Passaporte"
-        class="w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"
-      >
-        <i data-lucide="contact" class="w-4 h-4"></i>
-      </button>
+    <header class="sticky top-0 z-30 bg-cream/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-[#E6DAED]/70 dark:border-dark-border/80 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="w-9 flex items-center"><button id="header-back-btn" type="button" onclick="goBackTab()" aria-label="Voltar à tela anterior" title="Voltar" class="hidden w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"><i data-lucide="arrow-left" class="w-4 h-4"></i></button></div>
+      <h1 id="header-title" class="flex-1 text-center text-[17px] font-bold tracking-tight text-[#2A2421] dark:text-[#F4EEE7]">Guia do Pokopia</h1>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro ou escuro" class="w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"><i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i><i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i></button>
+        <button type="button" onclick="switchTab('passaporte')" aria-label="Abrir Passaporte" class="w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"><i data-lucide="contact" class="w-4 h-4"></i></button>
       </div>
-
-      <!-- Título Dinâmico da Tela -->
-      <h1 id="header-title" class="text-[17px] font-bold tracking-tight text-[#2A2421] dark:text-[#F4EEE7]">
-        Guia do Pokopia
-      </h1>
-
-      <!-- Botão de Alternância de Tema (Claro / Escuro) -->
-      <button
-        id="theme-toggle"
-        type="button"
-        onclick="toggleTheme()"
-        aria-label="Alternar tema claro ou escuro"
-        class="w-9 h-9 rounded-xl bg-white dark:bg-dark-card border border-[#E4D8EA] dark:border-dark-border shadow-xs flex items-center justify-center text-accent hover:bg-accent/10 transition active:scale-95"
-      >
-        <i id="theme-icon-moon" data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
-        <i id="theme-icon-sun" data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-      </button>
     </header>
 
     <!-- Toast de Feedback Flutuante -->
@@ -291,89 +170,25 @@
     </div>
 
     <!-- Conteúdo Principal (com espaço inferior para a barra fixa) -->
-    <main class="flex-1 px-4 pt-3 pb-24">
+    <main class="flex-1 px-4 pt-3 pb-6">
 
       <!-- ==================== TELA 1: INÍCIO ==================== -->
       <section id="screen-inicio" data-screen="inicio" class="space-y-3.5">
-
-        <!-- Cabeçalho editorial do caderno -->
-        <div class="flex items-center justify-between px-1 pt-1">
-          <div>
-            <p class="field-note-label text-[9px] font-extrabold uppercase text-[#A77ACB] dark:text-[#A9C3AB]">CADERNO DE EXPLORAÇÃO</p>
-            <h2 class="mt-0.5 text-[11px] font-semibold text-[#788174] dark:text-[#A9B1A5]">Registro de campo <span class="font-mono">· 01</span></h2>
-          </div>
-          <span class="field-index-chip rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider">Expedição</span>
+        <div class="flex items-center justify-between px-1 pt-1"><div><p class="field-note-label text-[9px] font-extrabold uppercase text-[#A77ACB] dark:text-[#A9C3AB]">CADERNO DE EXPLORAÇÃO</p><h2 class="mt-0.5 text-[11px] font-semibold text-[#788174] dark:text-[#A9B1A5]">Registro de campo <span class="font-mono">· 01</span></h2></div><span class="field-index-chip rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider">Expedição</span></div>
+        <div class="hero-field-guide rounded-3xl p-5 shadow-md relative overflow-hidden"><div class="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full border-[18px] border-[#A77ACB]/10"></div><div class="relative z-10">
+          <p class="field-guide-kicker text-[9px] font-extrabold uppercase">ANOTAÇÃO DE CAMPO</p><h2 class="tracking-tight mt-1">Sua próxima descoberta</h2><p class="text-xs leading-relaxed mt-1">Pesquise em toda a Pokédex, nos habitats, itens, construções e guias.</p>
+          <label class="mt-4 flex items-center gap-2.5 bg-white/85 dark:bg-[#1B1816]/80 backdrop-blur-md rounded-xl px-3.5 py-2.5 shadow-xs border border-[#DDE4D6] dark:border-white/10 cursor-text"><i data-lucide="search" class="w-4 h-4 text-[#6D8B73] dark:text-[#A9C3AB] shrink-0"></i><input id="universal-search-input" type="search" aria-label="Pesquisar em todo o Caderno de Campo" placeholder="Pesquisar Pokémon, habitat, item, receita, construção ou guia..." oninput="renderUniversalSearch(this.value)" onkeydown="if(event.key==='Escape')clearUniversalSearch()" class="w-full bg-transparent text-xs text-[#2A2421] dark:text-[#F4EEE7] placeholder:text-[#756D65] dark:placeholder:text-[#A89F96] focus:outline-none"/><button id="universal-search-clear" type="button" onclick="clearUniversalSearch()" aria-label="Limpar pesquisa" class="hidden text-[#8A7A96] hover:text-accent"><i data-lucide="x" class="w-4 h-4"></i></button></label><div id="universal-search-results" class="hidden mt-2 max-h-64 overflow-y-auto space-y-1.5" role="listbox" aria-label="Resultados da pesquisa"></div>
+        </div></div>
+        <div class="px-1 pt-1"><p class="text-[9px] font-extrabold uppercase tracking-wider text-[#8563A0] dark:text-[#D3B9E7]">CONSULTA RÁPIDA</p><p class="mt-0.5 text-[11px] text-[#796A83] dark:text-[#B8ACC2]">Escolha uma seção para abrir o catálogo completo.</p></div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="switchTab('pokedex')" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] text-accent flex items-center justify-center"><i data-lucide="circle-dot" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold">Pokédex</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Pokémon e amigos</span></button>
+          <button type="button" onclick="switchTab('habitats'); switchHabitatMode('catalog')" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] text-accent flex items-center justify-center"><i data-lucide="sprout" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold">Habitats</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Requisitos e Pokémon</span></button>
+          <button type="button" onclick="switchTab('itens')" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] text-accent flex items-center justify-center"><i data-lucide="package" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold">Itens</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Materiais e receitas</span></button>
+          <button type="button" onclick="switchTab('construcoes')" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] text-accent flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold">Construções</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Estruturas e requisitos</span></button>
+          <button type="button" onclick="switchTab('guias')" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] text-accent flex items-center justify-center"><i data-lucide="notebook-tabs" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold">Guias</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Cadernos de campo</span></button>
+          <button type="button" onclick="openProfessorTab()" class="home-nav-card text-left bg-white dark:bg-dark-card rounded-2xl p-3.5 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99]"><span class="w-9 h-9 rounded-xl bg-[#F1E9F8] dark:bg-[#3A2E45] flex items-center justify-center overflow-hidden"><img src="./tangrowth-professor.png" alt="" class="w-7 h-7 object-contain"></span><span class="mt-2 block text-xs font-bold">Professor Tangrowth</span><span class="mt-0.5 block text-[10px] text-[#796A83] dark:text-[#A69D94]">Pergunte ao pesquisador</span></button>
+          <div class="home-nav-card bg-[#F7F2FA]/70 dark:bg-[#211B29]/70 rounded-2xl p-3.5 border border-dashed border-[#CDBBDD] dark:border-[#584765]" aria-label="Mapa, em breve"><span class="w-9 h-9 rounded-xl bg-[#EEE5F5] dark:bg-[#302638] text-[#8A7A96] flex items-center justify-center"><i data-lucide="map" class="w-5 h-5"></i></span><span class="mt-2 block text-xs font-bold text-[#796A83] dark:text-[#A69D94]">Mapa</span><span class="mt-0.5 inline-flex rounded-full px-2 py-0.5 bg-[#EDE3F2] dark:bg-[#392F42] text-[9px] font-bold text-[#806E91]">Em breve</span></div>
         </div>
-
-        <!-- Página de abertura / pesquisa -->
-        <div class="hero-field-guide rounded-3xl p-5 shadow-md relative overflow-hidden">
-          <div class="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full border-[18px] border-[#A77ACB]/10"></div>
-          <div class="relative z-10">
-            <p class="field-guide-kicker text-[9px] font-extrabold uppercase">ANOTAÇÃO DE CAMPO</p>
-            <h2 class="tracking-tight mt-1">Sua próxima descoberta</h2>
-            <p class="text-xs leading-relaxed mt-1 max-w-[92%]">
-              Encontre um Pokémon por nome, tipo ou especialidade; depois consulte o habitat dele.
-            </p>
-
-            <!-- Busca rápida de Pokémon: filtros completos ficam na Pokédex -->
-            <label class="mt-4 flex items-center gap-2.5 bg-white/85 dark:bg-[#1B1816]/80 backdrop-blur-md rounded-xl px-3.5 py-2.5 shadow-xs border border-[#DDE4D6] dark:border-white/10 cursor-text">
-              <i data-lucide="search" class="w-4 h-4 text-[#6D8B73] dark:text-[#A9C3AB] shrink-0"></i>
-              <input
-                type="text"
-                aria-label="Buscar Pokémon por nome, tipo ou especialidade"
-                placeholder="Nome, tipo ou especialidade do Pokémon..."
-                onkeydown="if(event.key==='Enter' && this.value.trim()){ switchTab('pokedex'); setPokedexSearch(this.value); document.getElementById('pokedex-search-input').value = this.value; }"
-                class="w-full bg-transparent text-xs text-[#2A2421] dark:text-[#F4EEE7] placeholder:text-[#756D65] dark:placeholder:text-[#A89F96] focus:outline-none"
-              />
-            </label>
-
-            <div class="grid grid-cols-2 gap-2 mt-3.5">
-              <button type="button" onclick="switchTab('pokedex')" class="bg-white/70 hover:bg-white dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-3 py-2.5 text-left transition border border-[#E1D5E8] dark:border-white/10">
-                <span class="flex items-center gap-2 text-[11px] font-bold text-[#604B6B] dark:text-[#E5D5F0]"><i data-lucide="search" class="w-4 h-4"></i>Abrir Pokédex</span>
-                <span class="block text-[9px] mt-1 text-[#796A83] dark:text-[#CFC6BC]">Filtros e ficha completa</span>
-              </button>
-              <button type="button" onclick="switchTab('habitats'); switchHabitatMode('catalog')" class="bg-white/70 hover:bg-white dark:bg-black/15 dark:hover:bg-black/25 backdrop-blur-xs rounded-xl px-3 py-2.5 text-left transition border border-[#E1D5E8] dark:border-white/10">
-                <span class="flex items-center gap-2 text-[11px] font-bold text-[#604B6B] dark:text-[#E5D5F0]"><i data-lucide="sprout" class="w-4 h-4"></i>Ver habitats</span>
-                <span class="block text-[9px] mt-1 text-[#796A83] dark:text-[#CFC6BC]">Requisitos e Pokémon encontrados</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="px-1 pt-1">
-          <p class="text-[9px] font-extrabold uppercase tracking-wider text-[#8563A0] dark:text-[#D3B9E7]">COLEÇÕES E ACOMPANHAMENTO</p>
-          <p class="mt-0.5 text-[11px] text-[#796A83] dark:text-[#B8ACC2]">Esses catálogos guardam seu progresso; toque para abrir a lista completa.</p>
-        </div>
-
-        <!-- Catálogo de coleta: itens que você pode registrar como encontrados -->
-        <button
-          type="button"
-          onclick="switchTab('itens')"
-          class="w-full text-left bg-white dark:bg-dark-card rounded-2xl p-4 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99] relative overflow-hidden"
-        >
-          <div class="pointer-events-none absolute -right-4 -bottom-4 opacity-[0.06] dark:opacity-[0.08] text-accent"><i data-lucide="package" class="w-28 h-28"></i></div>
-          <div class="relative z-10">
-            <div class="flex items-start justify-between gap-2">
-              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Itens</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Abra o catálogo para pesquisar materiais, alimentos, decorações e suas receitas.</p></div>
-              <span class="w-7 h-7 rounded-lg bg-[#F7F2FA] dark:bg-[#392F42] flex items-center justify-center text-accent shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-            </div>
-          </div>
-        </button>
-
-        <!-- Lista de construções: consulte estruturas e requisitos -->
-        <button
-          type="button"
-          onclick="switchTab('construcoes')"
-          class="w-full text-left bg-white dark:bg-dark-card rounded-2xl p-4 border border-[#E6DAED] dark:border-dark-border shadow-xs hover:border-accent/60 transition active:scale-[0.99] relative overflow-hidden"
-        >
-          <div class="pointer-events-none absolute -right-4 -bottom-4 opacity-[0.06] dark:opacity-[0.08] text-accent"><i data-lucide="building-2" class="w-28 h-28"></i></div>
-          <div class="relative z-10">
-            <div class="flex items-start justify-between gap-2">
-              <div><h3 class="text-base font-bold text-[#2A2421] dark:text-[#F4EEE7]">Construções</h3><p class="text-xs text-[#796A83] dark:text-[#A69D94] mt-0.5">Abra a lista para consultar estruturas, materiais e requisitos.</p></div>
-              <span class="w-7 h-7 rounded-lg bg-[#F7F2FA] dark:bg-[#392F42] flex items-center justify-center text-accent shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
-            </div>
-          </div>
-        </button>
       </section>
 
       <!-- ==================== TELA DO PROFESSOR TANGROWTH ==================== -->
@@ -1490,75 +1305,6 @@
       </div>
     </div>
 
-    <!-- Navegação lateral com cinco seções e controle de recolher -->
-    <nav
-      aria-label="Navegação principal"
-      class="fixed z-40 bg-white/95 dark:bg-[#211B29]/95 backdrop-blur-md border border-[#E6DAED] dark:border-dark-border px-2 py-2"
-    >
-      <div class="grid grid-cols-1 items-center gap-1">
-
-        <!-- Aba 1: Início -->
-        <button
-          type="button"
-          data-tab="inicio"
-          onclick="switchTab('inicio')"
-          class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition"
-        >
-          <span class="tab-pill px-3 py-1 rounded-full flex items-center justify-center transition">
-            <i data-lucide="notebook-pen" class="w-5 h-5"></i>
-          </span>
-          <span class="text-[10px] font-semibold leading-none">Caderno</span>
-        </button>
-
-        <!-- Aba 2: Pokédex -->
-        <button
-          type="button"
-          data-tab="pokedex"
-          onclick="switchTab('pokedex')"
-          class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition"
-        >
-          <span class="tab-pill px-3 py-1 rounded-full flex items-center justify-center transition">
-            <i data-lucide="circle-dot" class="w-5 h-5"></i>
-          </span>
-          <span class="text-[10px] font-medium leading-none">Pokémon</span>
-        </button>
-
-        <!-- Aba 3: Habitats -->
-        <button
-          type="button"
-          data-tab="habitats"
-          onclick="switchTab('habitats')"
-          class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition"
-        >
-          <span class="tab-pill px-3 py-1 rounded-full flex items-center justify-center transition">
-            <i data-lucide="sprout" class="w-5 h-5"></i>
-          </span>
-          <span class="text-[10px] font-medium leading-none">Habitats</span>
-        </button>
-
-        <!-- Aba 4: Guias -->
-        <button
-          type="button"
-          data-tab="guias"
-          onclick="switchTab('guias')"
-          class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition"
-        >
-          <span class="tab-pill px-3 py-1 rounded-full flex items-center justify-center transition">
-            <i data-lucide="notebook-tabs" class="w-5 h-5"></i>
-          </span>
-          <span class="text-[10px] font-medium leading-none">Guias</span>
-        </button>
-
-        <!-- Aba 5: Professor Tangrowth -->
-        <button type="button" data-tab="professor" onclick="openProfessorTab()" class="tab-btn group flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition" aria-label="Professor Tangrowth">
-          <span class="tab-pill px-2 py-1 rounded-full flex items-center justify-center transition"><img src="./tangrowth-professor.png" alt="" class="h-6 w-6 object-contain" /></span>
-          <span class="text-[10px] font-medium leading-none">Professor</span>
-        </button>
-
-
-      </div>
-    </nav>
-    <button type="button" class="nav-collapse-toggle" onclick="toggleSideNavigation()" aria-label="Recolher menu lateral" aria-expanded="true" title="Recolher menu"><i data-lucide="chevron-left"></i></button>
 
   </div>
 
@@ -2399,40 +2145,15 @@ const DICIONARIO_EXATO = {
     };
 
 const AVATARS = [
-  {
-    id: 'mudkip',
-    label: 'Mudkip',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'gengar',
-    label: 'Gengar',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'ditto',
-    label: 'Ditto',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'pikachu',
-    label: 'Pikachu',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'charmander',
-    label: 'Charmander',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'bulbasaur',
-    label: 'Bulbasaur',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'squirtle',
-    label: 'Squirtle',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`},
-  {
-    id: 'eevee',
-    label: 'Eevee',
-    svg: `<img src="./tangrowth-professor.png" class="w-10 h-10 object-cover rounded-full">`}
+  { id: 'mudkip', label: 'Mudkip', image: './avatar-mudkip.png' },
+  { id: 'gengar', label: 'Gengar', image: './avatar-gengar.png' },
+  { id: 'ditto', label: 'Ditto', image: './avatar-ditto.png' },
+  { id: 'pikachu', label: 'Pikachu', image: './avatar-pikachu.png' },
+  { id: 'charmander', label: 'Charmander', image: './avatar-charmander.png' },
+  { id: 'bulbasaur', label: 'Bulbasaur', image: './avatar-bulbasaur.png' },
+  { id: 'squirtle', label: 'Squirtle', image: './avatar-squirtle.png' },
+  { id: 'eevee', label: 'Eevee', image: './avatar-eevee.png' }
 ];
-
 
 
     // ==================== CATÁLOGO INTEGRAL DOS 144 GUIAS (SEÇÃO 5) ====================
@@ -2830,7 +2551,7 @@ const AVATARS = [
       rankBadge.className = `px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wide shadow-xs ${RANK_STYLES[rank]}`;
 
       const selectedAvatar = AVATARS.find((a) => a.id === passportState.avatar) || AVATARS[0];
-      document.getElementById('card-avatar-box').innerHTML = selectedAvatar.svg;
+      document.getElementById('card-avatar-box').innerHTML = `<img src="${escapeHtml(selectedAvatar.image)}" alt="Avatar ${escapeHtml(selectedAvatar.label)}" class="w-10 h-10 object-contain rounded-full" onerror="this.onerror=null;this.src='./guia-pokopia-icon-48.png'">`;
 
       document.getElementById('input-name').value = passportState.name;
       document.getElementById('input-handle').value = passportState.handle;
@@ -2868,7 +2589,7 @@ const AVATARS = [
             aria-label="Selecionar avatar ${avatar.label}"
             class="flex flex-col items-center justify-center p-2 rounded-xl border ${borderClass} transition active:scale-95"
           >
-            ${avatar.svg}
+            <img src="${escapeHtml(avatar.image)}" alt="" class="w-10 h-10 object-contain rounded-full">
             <span class="text-[10px] font-medium mt-1 text-[#5F5169] dark:text-[#CFC6BC] truncate w-full text-center">
               ${avatar.label}
             </span>
@@ -9045,34 +8766,6 @@ const AVATARS = [
       openCraftingCatalogForName(craftMatch ? craftMatch.name : title);
     }
 
-    function toggleSideNavigation(force) {
-      const root = document.documentElement;
-      const collapsed = typeof force === 'boolean' ? force : !root.classList.contains('nav-collapsed');
-      root.classList.toggle('nav-collapsed', collapsed);
-      try { localStorage.setItem('guia-pokopia-nav-collapsed', collapsed ? '1' : '0'); } catch (e) {}
-      const button = document.querySelector('.nav-collapse-toggle');
-      if (button) {
-        button.setAttribute('aria-expanded', String(!collapsed));
-        button.setAttribute('aria-label', collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral');
-        button.setAttribute('title', collapsed ? 'Expandir menu' : 'Recolher menu');
-        button.innerHTML = `<i data-lucide="${collapsed ? 'chevron-right' : 'chevron-left'}"></i>`;
-        if (window.lucide) lucide.createIcons();
-      }
-    }
-    try {
-      if (localStorage.getItem('guia-pokopia-nav-collapsed') === '1') {
-        document.documentElement.classList.add('nav-collapsed');
-        const navButton = document.querySelector('.nav-collapse-toggle');
-        if (navButton) {
-          navButton.setAttribute('aria-expanded', 'false');
-          navButton.setAttribute('aria-label', 'Expandir menu lateral');
-          navButton.setAttribute('title', 'Expandir menu');
-          const navIcon = navButton.querySelector('i');
-          if (navIcon) navIcon.setAttribute('data-lucide', 'chevron-right');
-        }
-      }
-    } catch (e) {}
-
     let activeGuideTab = 'inicio';
     const guideTabHistory = [];
     function goBackTab() {
@@ -9099,7 +8792,6 @@ const AVATARS = [
         document.body.style.overflow = '';
         if (guideTabHistory[guideTabHistory.length - 1] === 'professor') guideTabHistory.pop();
       }
-      toggleSideNavigation(true);
       if (tabName !== activeGuideTab && !options.fromBack) guideTabHistory.push(activeGuideTab);
       activeGuideTab = tabName;
       const backButton = document.getElementById('header-back-btn');
@@ -9119,26 +8811,6 @@ const AVATARS = [
         headerTitle.textContent = TAB_TITLES[tabName];
       }
 
-      const buttons = document.querySelectorAll('.tab-btn');
-      buttons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === tabName;
-        const pill = btn.querySelector('.tab-pill');
-        const label = btn.querySelector('span:last-child');
-
-        if (isActive) {
-          btn.classList.add('text-accent');
-          btn.classList.remove('text-[#8A8178]', 'dark:text-[#968D84]');
-          pill.classList.add('bg-accent/15');
-          label.classList.add('font-semibold');
-          label.classList.remove('font-medium');
-        } else {
-          btn.classList.remove('text-accent');
-          btn.classList.add('text-[#8A8178]', 'dark:text-[#968D84]');
-          pill.classList.remove('bg-accent/15');
-          label.classList.remove('font-semibold');
-          label.classList.add('font-medium');
-        }
-      });
 
       if (tabName === 'pokedex' && pokedexItems.length === 0 && !pokedexLoading && navigator.onLine) {
         fetchAllPokemonFromAPI(false);
@@ -9477,6 +9149,29 @@ document.querySelectorAll('.overflow-x-auto').forEach(el => {
       if (!input) return;
       input.value = text;
       sendTangrowthMessage();
+    }
+
+    function clearUniversalSearch() { const input=document.getElementById('universal-search-input'); if(input)input.value=''; renderUniversalSearch(''); input?.focus(); }
+    function universalSearchOpen(kind,id,name) {
+      const ident=String(id), target=String(name||'');
+      document.getElementById('universal-search-input').value=''; renderUniversalSearch('');
+      if(kind==='pokemon'){switchTab('pokedex');openPokemonModal(ident);}
+      else if(kind==='habitat'){switchTab('habitats');switchHabitatMode('catalog');openHabitatModal(ident);}
+      else if(kind==='item'){switchTab('itens');openItemDetailsById(ident);}
+      else if(kind==='building'){switchTab('construcoes');setBuildingSearch(target);}
+      else if(kind==='guide'){switchTab('guias');openGuideModal(ident);}
+    }
+    function renderUniversalSearch(rawQuery) {
+      const q=normalizeText(String(rawQuery||'').trim()), box=document.getElementById('universal-search-results'), clear=document.getElementById('universal-search-clear');
+      if(clear)clear.classList.toggle('hidden',!q); if(!box)return; if(!q){box.innerHTML='';box.classList.add('hidden');return;}
+      const found=[]; const add=(kind,id,title,detail,extra='')=>{if(normalizeText(`${title} ${detail} ${extra}`).includes(q))found.push({kind,id:String(id),title,detail});};
+      (pokedexItems||[]).forEach(p=>add('pokemon',p.id,p.name,`Pokémon · #${p.displayNumber||p.id}`,`${(p.types||[]).map(translateType).join(' ')} ${(p.specialties||[]).map(x=>translateSpecialty(x.name)).join(' ')} ${(p.habitats||[]).map(h=>translateHabitat(h.name)).join(' ')} ${p.description||''}`));
+      (habitatsItems||[]).forEach(h=>add('habitat',h.id,translateHabitat(h.name),`Habitat · #${h.number||h.id}`,`${(getHabitatRequirementsForDisplay(h)||[]).map(r=>r.name).join(' ')} ${(getPokemonListForHabitat(h)||[]).map(p=>p.name).join(' ')} ${h.region||''} ${h.description||''}`));
+      (itemsCatalog||[]).forEach(i=>add('item',i.id,i.name,`Item · ${i.category||'Catálogo'}`,`${(i.tags||[]).join(' ')} ${(i.recipe||[]).map(r=>r.name).join(' ')} ${i.description||''}`));
+      (buildingsCatalog||[]).forEach(b=>add('building',b.id,b.name,`Construção · ${b.category||''}`,`${b.number||''} ${b.description||''} ${(b.materials||[]).map(m=>m.name).join(' ')}`));
+      (GUIDES||[]).forEach(g=>add('guide',g.id,g.title,`Guia · ${g.cat} · ${g.type}`,`${g.summary} ${g.diff}`));
+      const unique=Array.from(new Map(found.map(m=>[`${m.kind}:${m.id}`,m])).values()).slice(0,12); box.classList.remove('hidden');
+      box.innerHTML=unique.length?unique.map(m=>`<button type="button" role="option" onclick="universalSearchOpen(${JSON.stringify(m.kind)},${JSON.stringify(m.id)},${JSON.stringify(m.title)})" class="w-full text-left rounded-xl bg-white/90 dark:bg-[#2B2333] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 hover:border-accent/60 transition"><span class="block text-xs font-bold">${escapeHtml(m.title)}</span><span class="block text-[10px] text-[#796A83] dark:text-[#A69D94]">${escapeHtml(m.detail)}</span></button>`).join(''):`<p class="rounded-xl bg-white/90 dark:bg-[#2B2333] border border-[#E4D8EA] dark:border-dark-border px-3 py-2 text-[11px] text-[#796A83]">Nada encontrado nos catálogos carregados.</p>`; lucide.createIcons();
     }
 
     function getTangrowthCatalogMentions() {
